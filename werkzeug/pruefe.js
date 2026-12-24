@@ -13,6 +13,7 @@ for (const [i, w] of WOERTER.entries()) {
   pruefe(!ids.has(w.id), 'id ist doppelt');
   ids.add(w.id);
   for (const feld of ['wort', 'sprache', 'code', 'sinn', 'text']) pruefe(text(w[feld]), `${feld} fehlt`);
+  pruefe(['natur', 'gefuehl', 'miteinander', 'alltag', 'wurzeln'].includes(w.thema), 'thema fehlt oder ist unbekannt');
   pruefe(w.ort?.length === 2 && punkt(...w.ort), 'ort braucht [Breite, Länge]');
   pruefe(w.teile?.length > 0 && w.teile.every(t => t.length === 2 && t.every(text)), 'teile braucht Paare [Form, Bedeutung]');
   const saetze = Object.entries(w.saetze || {});

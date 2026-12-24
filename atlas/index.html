@@ -35,6 +35,7 @@ svg text{fill:var(--gelb);paint-order:stroke;stroke:var(--tief);stroke-linejoin:
 .pin{cursor:pointer;outline:none}
 .pin:focus-visible .punkt{fill:#fff;stroke-width:5}
 .pin.aktiv .punkt{fill:#fff}
+.pin.doppelt{display:none}
 .nachbar circle{fill:var(--meer);stroke:var(--gelb);stroke-width:2;vector-effect:non-scaling-stroke}
 .nachbar text{font-weight:500;fill:#fff}
 .zoom{position:absolute;left:28px;bottom:24px;display:flex;gap:8px}
@@ -132,7 +133,7 @@ function beschrifte(k) {
   const r = svg.getBoundingClientRect();
   const links = sicht.x - r.width * k / 2, oben = sicht.y - r.height * k / 2;
   const nachbarn = [...$('nachbarn').children], pins = [...$('pins').children];
-  const alle = [pins[aktiv], ...nachbarn, ...pins.filter((_, i) => i !== aktiv)].map(el => {
+  const alle = [pins[aktiv], ...nachbarn, ...pins.filter((el, i) => i !== aktiv && !el.matches('.doppelt'))].map(el => {
     const g = el.querySelector('g'), [x, y] = g.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
     return { el, x, y, px: (x - links) / k, py: (y - oben) / k };
   });
@@ -190,6 +191,9 @@ function zeige(i, reise) {
   aktiv = i;
   const w = fassung(WOERTER[i]), t = TEXTE[sprache], p = punkte[i], n = w.nachbarn.map(a => xy([a[2], a[3]]));
   [...$('pins').children].forEach((el, j) => el.classList.toggle('aktiv', j === i));
+  // Nachbarn mit eigenem Eintrag verlinken und ihren Punkt nicht doppelt zeigen.
+  const eigene = w.nachbarn.map(a => WOERTER.findIndex((v, j) => j !== i && v.wort.toLowerCase() === a[0].toLowerCase()));
+  [...$('pins').children].forEach((el, j) => el.classList.toggle('doppelt', eigene.includes(j)));
   $('boegen').innerHTML = n.map(q => `M${p}Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - Math.hypot(p[0] - q[0], p[1] - q[1]) * .25} ${q}`)
     .map(d => `<path class="bogen grund" d="${d}"/><path class="bogen" d="${d}"/>`).join('');
   $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(w.nachbarn[j][0])}</text></g>`).join('');
@@ -198,7 +202,7 @@ function zeige(i, reise) {
     <div><p>${esc(w.sprache)}</p><h2 lang="${w.code}">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
     <dl class="teile">${w.teile.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     <p${w.zweifel ? ' class="zweifel"' : ''}>${esc(w.text)}</p>
-    ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map(a => `<li><b>${esc(a[0])}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
+    ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map((a, j) => `<li><b>${eigene[j] < 0 ? esc(a[0]) : `<a href="#${WOERTER[eigene[j]].id}">${esc(a[0])}</a>`}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
     <div><h3>${t.brauchen}</h3><ul>${Object.entries(w.saetze).map(([c, s]) => `<li class="satz"><b>${s.split(/\s+/).length}</b><div><span>${t.sprachen[c]}</span><span lang="${c}">${esc(s)}</span></div></li>`).join('')}</ul></div>
     <p class="klein">${t.quelle}: <a href="${esc(encodeURI(w.quelle[1]))}">${esc(w.quelle[0])}</a></p>
     <nav class="nav" aria-label="${t.wandern}"><a href="#${davor.id}" aria-label="${t.zurueck} ${esc(davor.wort)}">←</a><a href="#${danach.id}">${t.weiter}: ${esc(danach.wort)}</a></nav>`;

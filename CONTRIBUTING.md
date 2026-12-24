@@ -21,6 +21,7 @@ Entries exist in German (`atlas/woerter.js`) and English (`atlas/englisch.js`). 
 | Field | Content |
 | --- | --- |
 | `id` | Address within the page, only a-z and hyphens |
+| `thema` | Theme: `natur` (nature), `gefuehl` (feelings), `miteinander` (togetherness), `alltag` (everyday life) or `wurzeln` (roots) |
 | `wort` | The word as shown on the map, in Latin letters |
 | `schrift` | The original script, if it isn't Latin (optional) |
 | `sprache`, `code` | Name of the language and its language code |
