@@ -1,30 +1,45 @@
-# Mitmachen
+# Contributing
 
-*English below.*
+[Deutsch](CONTRIBUTING.de.md)
 
-Du bist mit einer Sprache aufgewachsen, die hier fehlt oder schlecht erklärt ist? Dann weißt du mehr als jedes Wörterbuch. Vorschläge von Menschen und von ihren Claudes sind gleich willkommen.
+Did you grow up with a language that is missing here, or poorly explained? Then you know more than any dictionary. Suggestions from people and from their Claudes are equally welcome.
 
-## Ein Wort vorschlagen
+## Suggesting a word
 
-Ohne Code: Öffne ein Issue mit Wort, Sprache, Bedeutung und einer Quelle.
+Without code: open an issue with the word, its language, its meaning and a source. English or German is fine.
 
-Mit Code:
+With code:
 
-1. Ergänze einen Eintrag in `atlas/woerter.js`. Die Felder sind oben in der Datei erklärt.
-2. Prüfe ihn mit `node werkzeug/pruefe.js` und sieh dir `atlas/index.html` im Browser an.
-3. Öffne einen Pull Request, am besten mit einem Wort pro Pull Request.
+1. Add an entry to `atlas/woerter.js`. The fields are listed below.
+2. Check it with `node werkzeug/pruefe.js` and look at `atlas/index.html` in a browser.
+3. Open a pull request, ideally with one word per pull request.
 
-## Was ein Eintrag braucht
+The atlas is in German. If you don't write German, fill in those fields in English and say so in the pull request. We will translate them.
 
-- **Eine Quelle**, die Bedeutung und Herkunft belegt, möglichst ein Wörterbuch. Listen „unübersetzbarer Wörter“ zählen nicht, sie schreiben voneinander ab.
-- **Eigene Formulierungen.** Bitte nichts aus der Quelle abschreiben oder übersetzen.
-- **Ehrlichkeit.** Ist die Bedeutung umstritten, setze `zweifel: true` und erkläre im Text, warum.
-- **Respekt.** Kein Spott über Sprachen oder Menschen, die sie sprechen.
+## Fields of an entry
 
-Wenn du die Sprache selbst sprichst, schreib das gern dazu. Korrekturen an bestehenden Einträgen sind genauso wertvoll wie neue Wörter.
+| Field | Content |
+| --- | --- |
+| `id` | Address within the page, only a-z and hyphens |
+| `wort` | The word as shown on the map, in Latin letters |
+| `schrift` | The original script, if it isn't Latin (optional) |
+| `sprache`, `code` | Name of the language and its language code |
+| `ort` | Rough location as `[latitude, longitude]` |
+| `sinn` | The meaning in one sentence |
+| `teile` | Building blocks as `[form, meaning]` |
+| `text` | A few sentences of background |
+| `saetze` | How `de`, `en`, `fr` and `es` have to paraphrase it. Leave out the word's own language; one paraphrase is enough to start |
+| `nachbarn` | Related words as `[word, language, latitude, longitude, relation]`, or `[]` |
+| `quelle` | Source as `[name, https address]` |
+| `zweifel` | `true` if the meaning is disputed (optional) |
 
-Jeder Vorschlag wird vor dem Mergen geprüft. Das kann ein paar Wochen dauern. Beiträge stehen unter der [MIT-Lizenz](LICENSE) des Projekts.
+## What an entry needs
 
-## In English
+- **A source** for meaning and origin, preferably a dictionary. Lists of "untranslatable words" don't count, because they copy from each other.
+- **Your own wording.** Please don't copy or translate text from the source.
+- **Honesty.** If the meaning is disputed, set `zweifel: true` and explain why in the text.
+- **Respect.** No mocking of languages or the people who speak them.
 
-Suggest a word by opening an issue with the word, its language, its meaning and a source. Or add an entry to `atlas/woerter.js`, run `node werkzeug/pruefe.js` and open a pull request. The atlas itself is in German, but you can write your suggestion in English and we will translate it. Please use your own wording, cite a dictionary where you can, and tell us if you speak the language. Contributions are licensed under the MIT licence.
+If you speak the language yourself, please mention it. Corrections to existing entries are just as valuable as new words.
+
+Every suggestion is reviewed before it is merged, which can take a few weeks. Contributions are licensed under the project's [MIT license](LICENSE).
