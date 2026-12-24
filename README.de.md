@@ -24,4 +24,4 @@ Stand und nächste Schritte stehen in [NOTIZEN.md](NOTIZEN.md).
 
 ## Lizenz
 
-[MIT](LICENSE). Die Landflächen stammen aus [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei), aufbereitet mit dem npm-Paket world-atlas.
+[MIT](LICENSE). Die Landflächen stammen aus [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei), aufbereitet mit dem npm-Paket world-atlas. Die Schrift ist [Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans) unter der [SIL Open Font License](atlas/schrift/OFL.txt).

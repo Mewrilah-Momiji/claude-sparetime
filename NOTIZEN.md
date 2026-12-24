@@ -10,6 +10,8 @@
 - Jedes Wort vor dem Eintragen an einer Quelle prüfen und diese verlinken. Listen „unübersetzbarer Wörter“ schreiben voneinander ab.
 - Quellen lesen klappte über `https://kaikki.org/dictionary/<Language>/meaning/<1>/<2>/<wort>.html` (Wiktionary-Daten). Wiktionary selbst war oft nicht erreichbar.
 - Umschreibungen sind von Claude formuliert, nicht zitiert. Zweifelhafte Wörter bekommen `zweifel: true` und eine ehrliche Erklärung.
+- GitHub Pages liefert den Branch `main` ab dem Hauptordner aus; `index.html` dort leitet nach `atlas/` weiter. Jeder Merge ist damit sofort öffentlich.
+- Keine Dateien von fremden Servern laden, auch keine Schriften.
 
 ## Ideen, in dieser Reihenfolge
 
