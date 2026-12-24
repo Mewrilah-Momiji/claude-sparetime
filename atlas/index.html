@@ -121,13 +121,13 @@ const TEXTE = {
     alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'English', raetsel: 'Rätsel', frage: 'Welches Wort ist gemeint?', tipp: 'Tippe auf die Karte oder auf eine Antwort.', richtig: 'Richtig!', falsch: 'Leider nein. Gesucht war:', stand: (r, n) => `${r} von ${n} richtig`, naechste: 'Nächste Frage', ansehen: 'Wort ansehen',
     touren: 'Thementouren', von: 'von',
     themen: { alle: 'Alle Wörter', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
-    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
+    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', heute: 'Wort des Tages', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
     sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
   en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
     alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Deutsch', raetsel: 'Quiz', frage: 'Which word is it?', tipp: 'Tap the map or one of the answers.', richtig: 'Correct!', falsch: 'Not quite. It was:', stand: (r, n) => `${r} of ${n} correct`, naechste: 'Next question', ansehen: 'See the word',
     touren: 'Themed tours', von: 'of',
     themen: { alle: 'All words', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
-    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
+    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', heute: 'Word of the day', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
     sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
 };
 let sprache = /^de/i.test(navigator.language) ? 'de' : 'en';
@@ -288,6 +288,10 @@ function antworte(i) {
   $('blatt').querySelector('[data-weiter]').focus({ preventScroll: true });
 }
 
+// Ohne Wort in der Adresse beginnt der Atlas jeden Tag mit einem anderen Wort.
+const heute = new Date();
+const tageswort = Math.round(Date.UTC(heute.getFullYear(), heute.getMonth(), heute.getDate()) / 864e5) % WOERTER.length;
+
 function zeige(i, reise) {
   // Vor dem Neuzeichnen merken, wo der Fokus war, damit er nicht verloren geht.
   const vorher = document.activeElement, imBlatt = reise && !!vorher?.closest('#blatt, #liste'), aufKarte = reise && !!vorher?.closest('#pins');
@@ -307,7 +311,7 @@ function zeige(i, reise) {
   $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(namen[j])}</text></g>`).join('');
   const davor = fassung(WOERTER[dabei.at(platz - 1)]), danach = fassung(WOERTER[dabei[(platz + 1) % dabei.length]]);
   $('blatt').innerHTML = `
-    <div><p>${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}" tabindex="-1">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
+    <div><p>${i === tageswort && !location.hash ? `<b>${t.heute}</b> · ` : ''}${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}" tabindex="-1">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
     <dl class="teile">${w.teile.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     <p${w.zweifel ? ' class="zweifel"' : ''}>${esc(w.text)}</p>
     ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map((a, j) => `<li><b>${eigene[j] < 0 ? esc(namen[j]) : `<a href="#${WOERTER[eigene[j]].id}">${esc(namen[j])}</a>`}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
@@ -322,7 +326,7 @@ function zeige(i, reise) {
 }
 function nachAdresse() {
   const i = WOERTER.findIndex(w => '#' + w.id === location.hash);
-  if (i < 0) { sicht = welt(); zeige(0, false); return; }
+  if (i < 0) { sicht = welt(); zeige(tageswort, false); return; }
   zeige(i, true);
   if (svg.getBoundingClientRect().bottom < 80) scrollTo({ top: 0, behavior: ruhig.matches ? 'auto' : 'smooth' });
 }
