@@ -49,6 +49,12 @@ button:hover,.nav a:hover{background:var(--gelb);color:var(--tief)}
 .blatt h2{font-size:clamp(30px,3vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
 .schrift{font-size:24px;font-weight:500}
 .sinn{font-size:21px;line-height:1.35;font-weight:700;margin-top:10px;text-wrap:pretty}
+.gross{font-size:clamp(26px,2.4vw,32px);line-height:1.2}
+.antworten{display:grid;gap:8px}
+.antworten button{justify-content:start;gap:8px;background:var(--meer);color:var(--ink);font-weight:400;text-align:start;padding:10px 16px}
+.antworten button:hover:enabled,.antworten button.loesung{background:var(--gelb);color:var(--tief)}
+.antworten b{flex:none}
+.antworten button:disabled{cursor:default}
 .teile{display:flex;flex-wrap:wrap;gap:6px}
 .teile div{background:var(--meer);padding:8px 12px;border-radius:6px}
 .teile dt{font-weight:700}.teile dd{font-size:15px}
@@ -97,12 +103,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const svg = $('karte');
 const TEXTE = {
   de: { titel: $('titel').textContent, name: 'Wörter-Atlas', rahmen: 'Weltkarte der Wörter', rein: 'Näher heran', raus: 'Weiter weg', welt: 'Ganze Karte',
-    alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'English', touren: 'Thementouren', von: 'von',
-    themen: { alle: 'Alle Wörter', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Mitten im Alltag', wurzeln: 'Wurzeln' },
+    alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'English', raetsel: 'Rätsel', frage: 'Welches Wort ist gemeint?', tipp: 'Tippe auf die Karte oder auf eine Antwort.', richtig: 'Richtig!', falsch: 'Leider nein. Gesucht war:', stand: (r, n) => `${r} von ${n} richtig`, naechste: 'Nächste Frage', ansehen: 'Wort ansehen',
+    touren: 'Thementouren', von: 'von',
+    themen: { alle: 'Alle Wörter', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
     verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
     sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
   en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
-    alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Deutsch', touren: 'Themed tours', von: 'of',
+    alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Deutsch', raetsel: 'Quiz', frage: 'Which word is it?', tipp: 'Tap the map or one of the answers.', richtig: 'Correct!', falsch: 'Not quite. It was:', stand: (r, n) => `${r} of ${n} correct`, naechste: 'Next question', ansehen: 'See the word',
+    touren: 'Themed tours', von: 'of',
     themen: { alle: 'All words', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
     verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
     sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
@@ -118,7 +126,7 @@ function fassung(w) {
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
 const xy = ([breite, laenge]) => projiziere(laenge, breite);
 const punkte = WOERTER.map(w => xy(w.ort));
-let aktiv = 0, thema = 'alle', sicht = { x: 500, y: 240, b: 1000 }, lauf = 0;
+let aktiv = 0, thema = 'alle', frage = null, treffer = 0, gefragt = 0, sicht = { x: 500, y: 240, b: 1000 }, lauf = 0;
 
 $('land').setAttribute('d', LAND);
 function uebersetze() {
@@ -131,6 +139,7 @@ function uebersetze() {
   $('pins').innerHTML = woerter.map((w, i) => `<a class="pin" href="#${w.id}" aria-label="${esc(w.wort)}, ${esc(w.sprache)}"><g transform="translate(${punkte[i]})"><circle class="ziel"/><circle class="punkt"/></g><text>${esc(w.wort)}</text></a>`).join('');
   $('themen').setAttribute('aria-label', t.touren);
   $('themen').innerHTML = Object.entries(t.themen).map(([id, name]) => `<button data-thema="${id}">${name}</button>`).join('');
+  $('themen').firstChild.insertAdjacentHTML('afterend', `<button data-raetsel>${t.raetsel}</button>`);
   $('liste').innerHTML = woerter.map(w => `<li><a href="#${w.id}"><b>${esc(w.wort)}</b>${esc(w.sprache)}. ${esc(w.sinn)}</a></li>`).join('');
 }
 uebersetze();
@@ -139,8 +148,8 @@ uebersetze();
 const tour = () => WOERTER.flatMap((w, i) => thema === 'alle' || w.thema === thema ? [i] : []);
 function zeigeTour() {
   const t = TEXTE[sprache], dabei = tour();
-  for (const b of $('themen').children) b.setAttribute('aria-pressed', b.dataset.thema === thema);
-  for (const id of ['pins', 'liste']) [...$(id).children].forEach((el, i) => id === 'pins' ? el.classList.toggle('fern', !dabei.includes(i)) : el.hidden = !dabei.includes(i));
+  for (const b of $('themen').children) b.setAttribute('aria-pressed', frage ? 'raetsel' in b.dataset : b.dataset.thema === thema);
+  for (const id of ['pins', 'liste']) [...$(id).children].forEach((el, i) => id === 'pins' ? el.classList.toggle('fern', !(frage ? frage.auswahl : dabei).includes(i)) : el.hidden = !dabei.includes(i));
   $('alle').textContent = thema === 'alle' ? t.alle : t.themen[thema];
 }
 
@@ -156,7 +165,7 @@ function beschrifte(k) {
   });
   for (const a of alle) belegt.push([a.px - 6, a.py - 6, a.px + 6, a.py + 6]);
   for (const { el, x, y, px, py } of alle) {
-    const t = el.querySelector('text'), gr = el === pins[aktiv] ? 19 : 15;
+    const t = el.querySelector('text'), gr = el.matches('.aktiv') ? 19 : 15;
     t.setAttribute('font-size', gr * k); t.setAttribute('stroke-width', 4 * k);
     const b = t.textContent.length * gr * .58, h = gr * 1.1;
     const platz = [[10, -h / 2], [-10 - b, -h / 2], [-b / 2, -h - 9], [-b / 2, 9]].find(([dx, dy]) => {
@@ -204,7 +213,45 @@ function rahmen(ps, mindest) {
 }
 const welt = () => svg.clientWidth > 600 ? { x: 500, y: 235, b: 1040 } : { x: 520, y: 240, b: 1000 };
 
+// Rätsel: vier Wörter auf der Karte, eine Bedeutung im Blatt.
+function neueFrage() {
+  const vorher = frage?.richtig, topf = WOERTER.map((_, i) => i).filter(i => i !== vorher), auswahl = [];
+  while (auswahl.length < 4) auswahl.push(...topf.splice(Math.floor(Math.random() * topf.length), 1));
+  frage = { auswahl, richtig: auswahl[Math.floor(Math.random() * 4)], antwort: null };
+  thema = 'alle';
+  zeigeFrage();
+  fliege(welt());
+}
+function zeigeFrage() {
+  const t = TEXTE[sprache], { auswahl, richtig, antwort } = frage, w = fassung(WOERTER[richtig]);
+  const offen = antwort === null;
+  aktiv = offen ? auswahl[0] : richtig;
+  zeigeTour();
+  $('boegen').innerHTML = $('nachbarn').innerHTML = '';
+  [...$('pins').children].forEach((el, i) => { el.classList.remove('doppelt'); el.classList.toggle('aktiv', !offen && i === richtig); });
+  $('blatt').innerHTML = `
+    <div><p>${t.frage}</p><p class="sinn gross">${esc(w.sinn)}</p></div>
+    ${offen ? `<p>${t.tipp}</p>` : `<p class="zweifel"><b>${antwort === richtig ? t.richtig : `${t.falsch} ${esc(w.wort)}`}</b></p>`}
+    <div class="antworten">${auswahl.map(i => {
+      const a = fassung(WOERTER[i]);
+      return `<button data-antwort="${i}"${offen ? '' : ' disabled'}${!offen && i === richtig ? ' class="loesung"' : ''}><b>${esc(a.wort)}</b> ${esc(a.sprache)}</button>`;
+    }).join('')}</div>
+    ${gefragt ? `<p>${t.stand(treffer, gefragt)}</p>` : ''}
+    ${offen ? '' : `<nav class="nav"><a href="#${w.id}">${t.ansehen}</a><button data-weiter>${t.naechste}</button></nav>`}`;
+  $('blatt').scrollTop = 0;
+  zeichne();
+}
+function antworte(i) {
+  if (!frage || frage.antwort !== null || !frage.auswahl.includes(i)) return;
+  frage.antwort = i;
+  gefragt++;
+  if (i === frage.richtig) treffer++;
+  zeigeFrage();
+  $('blatt').querySelector('[data-weiter]').focus({ preventScroll: true });
+}
+
 function zeige(i, reise) {
+  frage = null;
   if (!tour().includes(i)) thema = 'alle';
   aktiv = i;
   zeigeTour();
@@ -239,11 +286,17 @@ addEventListener('hashchange', nachAdresse);
 // Ein Klick auf das Wort, das schon in der Adresse steht, löst kein hashchange aus.
 addEventListener('click', e => {
   const a = e.target.closest?.('a[href^="#"]');
+  if (frage?.antwort === null && a?.matches('.pin') && !e.defaultPrevented) {
+    e.preventDefault();
+    antworte([...$('pins').children].indexOf(a));
+    return;
+  }
   if (a && !e.defaultPrevented && a.getAttribute('href') === location.hash) nachAdresse();
 });
 $('themen').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
+  if ('raetsel' in b.dataset) { treffer = gefragt = 0; neueFrage(); return; }
   thema = b.dataset.thema;
   const dabei = tour();
   zeige(dabei.includes(aktiv) ? aktiv : dabei[0], false);
@@ -253,7 +306,12 @@ addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   const dabei = tour();
-  if (d) location.hash = WOERTER[dabei.at((dabei.indexOf(aktiv) + d) % dabei.length)].id;
+  if (d && !frage) location.hash = WOERTER[dabei.at((dabei.indexOf(aktiv) + d) % dabei.length)].id;
+});
+$('blatt').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b?.dataset.antwort) antworte(+b.dataset.antwort);
+  else if (b && 'weiter' in b.dataset) neueFrage();
 });
 const zoome = f => fliege({ ...sicht, b: Math.min(1100, Math.max(60, sicht.b * f)) });
 $('rein').onclick = () => zoome(.6);
@@ -263,7 +321,7 @@ $('umschalter').onclick = () => {
   sprache = sprache === 'de' ? 'en' : 'de';
   try { localStorage.setItem('sprache', sprache); } catch {}
   uebersetze();
-  zeige(aktiv, false);
+  if (frage) zeigeFrage(); else zeige(aktiv, false);
 };
 
 // Ein Finger oder die Maus verschiebt, zwei Finger zoomen um ihre Mitte.
