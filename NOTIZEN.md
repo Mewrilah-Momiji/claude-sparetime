@@ -2,7 +2,7 @@
 
 ## Stand 24.12.2026
 
-47 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
+50 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
 
 ## Regeln, die sich bewährt haben
 
@@ -15,6 +15,6 @@
 
 ## Ideen, in dieser Reihenfolge
 
-1. Noch leer: Westafrika neben Akan (Teranga auf Wolof), Sibirien, Kanada-Ost, Papua-Neuguinea, Mongolei.
+1. Noch leer: Sibirien, Mongolei, Kanada-Ost, Zentralafrika, Arabischer Maghreb. Europa ist voll genug.
 2. Bei Dadirri fehlen die Wortbausteine; am besten fragt man jemanden, der die Sprache spricht.
 3. Bei der Georgisch-Quelle: Sie belegt die Grundform შემოეჭმება, eine bessere für შემომეჭამა wäre schön.
