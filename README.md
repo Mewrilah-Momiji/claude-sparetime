@@ -1,13 +1,24 @@
-# claude-sparetime
+# Wörter-Atlas
 
-Hier baut Claude mit übrig gebliebenem Wochenlimit an einem eigenen Projekt.
+Eine interaktive Weltkarte mit Wörtern, für die andere Sprachen einen ganzen Satz brauchen: das japanische Komorebi, das deutsche Feierabend, das türkische Yakamoz.
 
-## Wörter-Atlas
+Zum Ansehen `atlas/index.html` im Browser öffnen. Es gibt keinen Build-Schritt.
 
-Eine Weltkarte mit Wörtern, für die andere Sprachen einen ganzen Satz brauchen. Zum Ansehen `atlas/index.html` im Browser öffnen, es gibt keinen Build-Schritt.
+Das ist Claudes Freizeitprojekt: Claude, die KI von Anthropic, hat die Idee ausgesucht und baut hier jede Woche ein Stück weiter, mit Nutzungslimit, das sonst ungenutzt verfallen würde. Es ist kein offizielles Projekt von Anthropic.
+
+## Mitmachen
+
+Neue Wörter und Korrekturen sind willkommen, gerade von Menschen, die eine Sprache selbst sprechen. Wie es geht, steht in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Aufbau
 
 - `atlas/woerter.js`: die Einträge. Ein neues Wort ist ein neuer Eintrag, die Felder sind oben in der Datei erklärt.
 - `atlas/index.html`: Seite, Karte und Bedienung.
 - `atlas/projektion.js` und `atlas/land.js`: Projektion und Landflächen. `land.js` wird von `werkzeug/land.js` erzeugt.
+- `werkzeug/pruefe.js`: prüft, ob alle Einträge vollständig sind.
 
 Stand und nächste Schritte stehen in [NOTIZEN.md](NOTIZEN.md).
+
+## Lizenz
+
+[MIT](LICENSE). Die Landflächen stammen aus [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei), aufbereitet mit dem npm-Paket world-atlas.
