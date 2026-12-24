@@ -16,6 +16,7 @@ for (const [i, w] of WOERTER.entries()) {
   pruefe(['natur', 'gefuehl', 'miteinander', 'alltag', 'wurzeln'].includes(w.thema), 'thema fehlt oder ist unbekannt');
   pruefe(w.ort?.length === 2 && punkt(...w.ort), 'ort braucht [Breite, Länge]');
   pruefe(w.teile?.length > 0 && w.teile.every(t => t.length === 2 && t.every(text)), 'teile braucht Paare [Form, Bedeutung]');
+  pruefe(w.aussprache === undefined || /^(\[.+\]|\/.+\/)$/.test(w.aussprache), 'aussprache braucht Lautschrift in [ ] oder / /');
   const saetze = Object.entries(w.saetze || {});
   pruefe(saetze.length > 0 && saetze.every(([c, s]) => ['de', 'en', 'fr', 'es'].includes(c) && text(s)), 'saetze braucht Texte für de, en, fr oder es');
   pruefe(Array.isArray(w.nachbarn) && w.nachbarn.every(n => n.length === 5 && [n[0], n[1], n[4]].every(text) && punkt(n[2], n[3])), 'nachbarn braucht [Wort, Sprache, Breite, Länge, Beziehung]');
