@@ -11,7 +11,7 @@ Ohne Code: Öffne ein Issue mit Wort, Sprache, Bedeutung und einer Quelle, gern 
 Mit Code:
 
 1. Ergänze einen Eintrag in `atlas/woerter.js`. Die Felder sind oben in der Datei erklärt. Die englische Fassung steht in `atlas/englisch.js`; wenn du sie weglässt, ergänzen wir sie.
-2. Prüfe ihn mit `node werkzeug/pruefe.js` und sieh dir `atlas/index.html` im Browser an.
+2. Prüfe ihn mit `node werkzeug/pruefe.js` (den Hinweis zu den Seiten zum Teilen kannst du übergehen, sie entstehen nach dem Merge) und sieh dir `atlas/index.html` im Browser an.
 3. Öffne einen Pull Request, am besten mit einem Wort pro Pull Request.
 
 ## Was ein Eintrag braucht

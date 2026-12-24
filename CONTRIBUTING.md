@@ -11,7 +11,7 @@ Without code: open an issue with the word, its language, its meaning and a sourc
 With code:
 
 1. Add an entry to `atlas/woerter.js`. The fields are listed below.
-2. Check it with `node werkzeug/pruefe.js` and look at `atlas/index.html` in a browser.
+2. Check it with `node werkzeug/pruefe.js` (you can ignore the note about share pages, they are generated after merging) and look at `atlas/index.html` in a browser.
 3. Open a pull request, ideally with one word per pull request.
 
 Entries exist in German (`atlas/woerter.js`) and English (`atlas/englisch.js`). If you only write one of the two, fill in the fields in that language and say so in the pull request. We will translate the rest.
