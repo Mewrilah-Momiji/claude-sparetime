@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wörter-Atlas</title>
-<meta name="claude:search" content="Interaktive Weltkarte mit Wörtern, für die andere Sprachen einen ganzen Satz brauchen, etwa Komorebi, Feierabend oder Saudade. Man klickt ein Wort an, die Karte reist dorthin und zeigt Bausteine, Umschreibungen und verwandte Wörter. Burgunderrote Länder auf rosa Meer.">
+<meta name="claude:search" content="Interaktive Weltkarte mit Wörtern, für die andere Sprachen einen ganzen Satz brauchen, etwa Komorebi, Feierabend oder Saudade. Man klickt ein Wort an, die Karte reist dorthin und zeigt Bausteine, Umschreibungen und verwandte Wörter. Burgunderrote Länder auf rosa Meer. Auf Deutsch und Englisch (Atlas of Words, untranslatable words).">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--meer:light-dark(#f6bccb,#2b0918);--land:light-dark(#7d1a3c,#7a2445);--ink:light-dark(#3a0719,#ffdfe7);--blatt:light-dark(#fff,#3d1024);--gelb:#ffe04d;--tief:#3a0719}
@@ -19,7 +19,7 @@ a{color:inherit}
 .feld{position:relative;flex:1;overflow:hidden}
 svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 svg.zieht{cursor:grabbing}
-.kopf{padding:24px 28px 18px}
+.kopf{padding:24px 28px 18px;display:flex;justify-content:space-between;align-items:start;gap:16px}
 h1{font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .land{fill:var(--land)}
 .bogen{fill:none;stroke:var(--gelb);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-dasharray:6 5}
@@ -63,34 +63,62 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 </head>
 <body>
 <main class="buehne">
-  <section class="karte" aria-label="Weltkarte der Wörter">
-    <div class="kopf"><h1>Ein Wort hier, ein ganzer Satz anderswo</h1></div>
+  <section class="karte" id="rahmen" aria-label="Weltkarte der Wörter">
+    <div class="kopf"><h1 id="titel">Ein Wort hier, ein ganzer Satz anderswo</h1><button id="umschalter" lang="en">English</button></div>
     <div class="feld"><svg id="karte"><path class="land" id="land"/><g id="boegen"></g><g id="nachbarn"></g><g id="pins"></g></svg>
     <div class="zoom"><button id="rein" aria-label="Näher heran">+</button><button id="raus" aria-label="Weiter weg">−</button><button id="welt">Ganze Karte</button></div></div>
   </section>
   <article class="blatt" id="blatt" aria-live="polite"></article>
 </main>
 <section class="unten"><div>
-  <h2>Alle Wörter im Atlas</h2>
+  <h2 id="alle">Alle Wörter im Atlas</h2>
   <ul class="liste" id="liste"></ul>
-  <p class="hinweis">„Unübersetzbar“ ist selten ganz wahr: Jede Sprache kann alles sagen, manche brauchen nur länger. Bedeutung und Herkunft sind an den verlinkten Quellen geprüft. Die Umschreibungen hat Claude formuliert, und die Punkte markieren eine Sprache nur ungefähr.</p>
+  <p class="hinweis" id="hinweis">„Unübersetzbar“ ist selten ganz wahr: Jede Sprache kann alles sagen, manche brauchen nur länger. Bedeutung und Herkunft sind an den verlinkten Quellen geprüft. Die Umschreibungen hat Claude formuliert, und die Punkte markieren eine Sprache nur ungefähr.</p>
 </div></section>
 <script src="projektion.js"></script>
 <script src="land.js"></script>
 <script src="woerter.js"></script>
+<script src="englisch.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const svg = $('karte'), SPRACHEN = { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' };
+const svg = $('karte');
+const TEXTE = {
+  de: { titel: $('titel').textContent, name: 'Wörter-Atlas', rahmen: 'Weltkarte der Wörter', rein: 'Näher heran', raus: 'Weiter weg', welt: 'Ganze Karte',
+    alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'English',
+    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
+    sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
+  en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
+    alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Deutsch',
+    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
+    sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
+};
+let sprache = /^de/i.test(navigator.language) ? 'de' : 'en';
+try { sprache = TEXTE[localStorage.getItem('sprache')] ? localStorage.getItem('sprache') : sprache; } catch {}
+// Liefert einen Eintrag in der gewählten Sprache; ohne Übersetzung den deutschen.
+function fassung(w) {
+  const e = sprache === 'en' && ENGLISCH[w.id];
+  if (!e) return w;
+  return { ...w, ...e, teile: w.teile.map((t, i) => [t[0], e.teile[i]]), nachbarn: w.nachbarn.map((n, i) => [n[0], e.nachbarn[i][0], n[2], n[3], e.nachbarn[i][1]]) };
+}
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
 const xy = ([breite, laenge]) => projiziere(laenge, breite);
 const punkte = WOERTER.map(w => xy(w.ort));
 let aktiv = 0, sicht = { x: 500, y: 240, b: 1000 }, lauf = 0;
 
 $('land').setAttribute('d', LAND);
-$('pins').innerHTML = WOERTER.map((w, i) => `<a class="pin" href="#${w.id}" aria-label="${esc(w.wort)}, ${esc(w.sprache)}"><g transform="translate(${punkte[i]})"><circle class="ziel"/><circle class="punkt"/></g><text>${esc(w.wort)}</text></a>`).join('');
-$('liste').innerHTML = WOERTER.map(w => `<li><a href="#${w.id}"><b>${esc(w.wort)}</b>${esc(w.sprache)}. ${esc(w.sinn)}</a></li>`).join('');
+function uebersetze() {
+  const t = TEXTE[sprache], woerter = WOERTER.map(fassung);
+  document.documentElement.lang = sprache;
+  document.title = t.name;
+  for (const id of ['titel', 'welt', 'alle', 'hinweis', 'umschalter']) $(id).textContent = t[id];
+  for (const id of ['rahmen', 'rein', 'raus']) $(id).setAttribute('aria-label', t[id]);
+  $('umschalter').lang = sprache === 'de' ? 'en' : 'de';
+  $('pins').innerHTML = woerter.map((w, i) => `<a class="pin" href="#${w.id}" aria-label="${esc(w.wort)}, ${esc(w.sprache)}"><g transform="translate(${punkte[i]})"><circle class="ziel"/><circle class="punkt"/></g><text>${esc(w.wort)}</text></a>`).join('');
+  $('liste').innerHTML = woerter.map(w => `<li><a href="#${w.id}"><b>${esc(w.wort)}</b>${esc(w.sprache)}. ${esc(w.sinn)}</a></li>`).join('');
+}
+uebersetze();
 
 // Beschriftungen gierig platzieren: rechts, links, oben, unten; ohne Platz bleibt nur der Punkt.
 function beschrifte(k) {
@@ -154,20 +182,20 @@ const welt = () => svg.clientWidth > 600 ? { x: 500, y: 235, b: 1040 } : { x: 52
 
 function zeige(i, reise) {
   aktiv = i;
-  const w = WOERTER[i], p = punkte[i], n = w.nachbarn.map(a => xy([a[2], a[3]]));
+  const w = fassung(WOERTER[i]), t = TEXTE[sprache], p = punkte[i], n = w.nachbarn.map(a => xy([a[2], a[3]]));
   [...$('pins').children].forEach((el, j) => el.classList.toggle('aktiv', j === i));
   $('boegen').innerHTML = n.map(q => `M${p}Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - Math.hypot(p[0] - q[0], p[1] - q[1]) * .25} ${q}`)
     .map(d => `<path class="bogen grund" d="${d}"/><path class="bogen" d="${d}"/>`).join('');
   $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(w.nachbarn[j][0])}</text></g>`).join('');
-  const davor = WOERTER.at(i - 1), danach = WOERTER[(i + 1) % WOERTER.length];
+  const davor = fassung(WOERTER.at(i - 1)), danach = fassung(WOERTER[(i + 1) % WOERTER.length]);
   $('blatt').innerHTML = `
     <div><p>${esc(w.sprache)}</p><h2 lang="${w.code}">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
     <dl class="teile">${w.teile.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     <p${w.zweifel ? ' class="zweifel"' : ''}>${esc(w.text)}</p>
-    ${n.length ? `<div class="nachbarn"><h3>Auf der Karte verbunden</h3><ul>${w.nachbarn.map(a => `<li><b>${esc(a[0])}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
-    <div><h3>So viele Wörter brauchen andere</h3><ul>${Object.entries(w.saetze).map(([c, s]) => `<li class="satz"><b>${s.split(/\s+/).length}</b><div><span>${SPRACHEN[c]}</span><span lang="${c}">${esc(s)}</span></div></li>`).join('')}</ul></div>
-    <p class="klein">Quelle: <a href="${esc(encodeURI(w.quelle[1]))}">${esc(w.quelle[0])}</a></p>
-    <nav class="nav" aria-label="Weiterwandern"><a href="#${davor.id}" aria-label="Zurück zu ${esc(davor.wort)}">←</a><a href="#${danach.id}">Weiter: ${esc(danach.wort)}</a></nav>`;
+    ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map(a => `<li><b>${esc(a[0])}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
+    <div><h3>${t.brauchen}</h3><ul>${Object.entries(w.saetze).map(([c, s]) => `<li class="satz"><b>${s.split(/\s+/).length}</b><div><span>${t.sprachen[c]}</span><span lang="${c}">${esc(s)}</span></div></li>`).join('')}</ul></div>
+    <p class="klein">${t.quelle}: <a href="${esc(encodeURI(w.quelle[1]))}">${esc(w.quelle[0])}</a></p>
+    <nav class="nav" aria-label="${t.wandern}"><a href="#${davor.id}" aria-label="${t.zurueck} ${esc(davor.wort)}">←</a><a href="#${danach.id}">${t.weiter}: ${esc(danach.wort)}</a></nav>`;
   $('blatt').scrollTop = 0;
   if (reise) fliege(rahmen([p, ...n], svg.clientWidth > 600 ? 260 : 170)); else zeichne();
 }
@@ -187,6 +215,12 @@ const zoome = f => fliege({ ...sicht, b: Math.min(1100, Math.max(60, sicht.b * f
 $('rein').onclick = () => zoome(.6);
 $('raus').onclick = () => zoome(1.6);
 $('welt').onclick = () => fliege(welt());
+$('umschalter').onclick = () => {
+  sprache = sprache === 'de' ? 'en' : 'de';
+  try { localStorage.setItem('sprache', sprache); } catch {}
+  uebersetze();
+  zeige(aktiv, false);
+};
 
 let griff = null, gezogen = false;
 svg.addEventListener('pointerdown', e => { if (e.isPrimary) { griff = { x: e.clientX, y: e.clientY, sx: sicht.x, sy: sicht.y }; gezogen = false; } });

@@ -1,8 +1,8 @@
-// Prüft alle Einträge in atlas/woerter.js auf Vollständigkeit.
+// Prüft alle Einträge in atlas/woerter.js und ihre englische Fassung in atlas/englisch.js auf Vollständigkeit.
 // Aufruf: node werkzeug/pruefe.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const quelltext = fs.readFileSync(path.join(__dirname, '../atlas/woerter.js'), 'utf8');
-const WOERTER = vm.runInNewContext(quelltext + '\nWOERTER;');
+const lies = (datei, name) => vm.runInNewContext(`${fs.readFileSync(path.join(__dirname, '../atlas', datei), 'utf8')}\n${name};`);
+const WOERTER = lies('woerter.js', 'WOERTER'), ENGLISCH = lies('englisch.js', 'ENGLISCH');
 const fehler = [], ids = new Set();
 const text = t => typeof t === 'string' && t.trim() !== '';
 const punkt = (breite, laenge) => Math.abs(breite) <= 90 && Math.abs(laenge) <= 180;
@@ -19,7 +19,13 @@ for (const [i, w] of WOERTER.entries()) {
   pruefe(saetze.length > 0 && saetze.every(([c, s]) => ['de', 'en', 'fr', 'es'].includes(c) && text(s)), 'saetze braucht Texte für de, en, fr oder es');
   pruefe(Array.isArray(w.nachbarn) && w.nachbarn.every(n => n.length === 5 && [n[0], n[1], n[4]].every(text) && punkt(n[2], n[3])), 'nachbarn braucht [Wort, Sprache, Breite, Länge, Beziehung]');
   pruefe(w.quelle?.length === 2 && text(w.quelle[0]) && /^https:\/\//.test(w.quelle[1]), 'quelle braucht [Name, https-Adresse]');
+  const e = ENGLISCH[w.id];
+  if (!e) { console.log(`Hinweis: ${w.id} hat noch keine englische Fassung.`); continue; }
+  for (const feld of ['sprache', 'sinn', 'text']) pruefe(text(e[feld]), `englisch: ${feld} fehlt`);
+  pruefe(e.teile?.length === w.teile?.length && e.teile.every(text), 'englisch: teile passt nicht zum deutschen Eintrag');
+  pruefe((e.nachbarn || []).length === (w.nachbarn || []).length && (e.nachbarn || []).every(n => n.length === 2 && n.every(text)), 'englisch: nachbarn passt nicht zum deutschen Eintrag');
 }
+for (const id of Object.keys(ENGLISCH)) if (!ids.has(id)) fehler.push(`${id}: englische Fassung ohne Eintrag in woerter.js`);
 if (fehler.length) {
   console.error(fehler.join('\n'));
   process.exit(1);

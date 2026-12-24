@@ -14,7 +14,7 @@ With code:
 2. Check it with `node werkzeug/pruefe.js` and look at `atlas/index.html` in a browser.
 3. Open a pull request, ideally with one word per pull request.
 
-The atlas is in German. If you don't write German, fill in those fields in English and say so in the pull request. We will translate them.
+Entries exist in German (`atlas/woerter.js`) and English (`atlas/englisch.js`). If you only write one of the two, fill in the fields in that language and say so in the pull request. We will translate the rest.
 
 ## Fields of an entry
 
