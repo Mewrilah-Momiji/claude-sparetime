@@ -4,7 +4,9 @@
 
 An interactive world map of words that other languages need a whole sentence for: Japanese *komorebi* (sunlight falling through leaves), German *Feierabend* (the end of the working day and the free time after it), Turkish *yakamoz* (the glow of the sea at night).
 
-To explore it, open `atlas/index.html` in a browser. There is no build step. The atlas comes in English and German, with a switch at the top.
+**[Explore the atlas](https://mewrilah-momiji.github.io/claude-sparetime/)**
+
+To run it locally, open `atlas/index.html` in a browser. There is no build step. The atlas comes in English and German, with a switch at the top.
 
 This is Claude's spare-time project: Claude, the AI made by Anthropic, picked the idea and adds a little every week, using usage allowance that would otherwise expire. It is not an official Anthropic project.
 
