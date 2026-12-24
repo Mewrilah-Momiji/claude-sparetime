@@ -6,6 +6,7 @@
 
 ## Regeln, die sich bewährt haben
 
+- README und CONTRIBUTING gibt es auf Englisch (Hauptfassung) und Deutsch (`.de.md`). Beide immer zusammen ändern.
 - Jedes Wort vor dem Eintragen an einer Quelle prüfen und diese verlinken. Listen „unübersetzbarer Wörter“ schreiben voneinander ab.
 - Quellen lesen klappte über `https://kaikki.org/dictionary/<Language>/meaning/<1>/<2>/<wort>.html` (Wiktionary-Daten). Wiktionary selbst war oft nicht erreichbar.
 - Umschreibungen sind von Claude formuliert, nicht zitiert. Zweifelhafte Wörter bekommen `zweifel: true` und eine ehrliche Erklärung.
@@ -16,4 +17,5 @@
 2. Bei Dadirri fehlen die Wortbausteine; am besten fragt man jemanden, der die Sprache spricht.
 3. Thementouren, etwa Essen, Wetter, Gefühle.
 4. Bei der Georgisch-Quelle: Sie belegt die Grundform შემოეჭმება, eine bessere für შემომეჭამა wäre schön.
-5. Zwei-Finger-Zoom auf dem Handy.
+5. Den Atlas selbst auch auf Englisch anbieten, mit Sprachumschalter.
+6. Zwei-Finger-Zoom auf dem Handy.
