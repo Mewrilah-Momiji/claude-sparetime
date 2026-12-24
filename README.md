@@ -24,4 +24,4 @@ Current status and next steps are in [NOTIZEN.md](NOTIZEN.md) (in German).
 
 ## License
 
-[MIT](LICENSE). The land shapes come from [Natural Earth](https://www.naturalearthdata.com/) (public domain), via the npm package world-atlas.
+[MIT](LICENSE). The land shapes come from [Natural Earth](https://www.naturalearthdata.com/) (public domain), via the npm package world-atlas. The typeface is [Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans), under the [SIL Open Font License](atlas/schrift/OFL.txt).
