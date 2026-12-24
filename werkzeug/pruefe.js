@@ -27,6 +27,14 @@ for (const [i, w] of WOERTER.entries()) {
   pruefe((e.nachbarn || []).length === (w.nachbarn || []).length && (e.nachbarn || []).every(n => n.length === 2 && n.every(text)), 'englisch: nachbarn passt nicht zum deutschen Eintrag');
 }
 for (const id of Object.keys(ENGLISCH)) if (!ids.has(id)) fehler.push(`${id}: englische Fassung ohne Eintrag in woerter.js`);
+if (!fehler.length) {
+  const { seite } = require('./teilen.js');
+  const alt = WOERTER.filter(w => ['de', 'en'].some(s => {
+    const datei = path.join(__dirname, '../wort', s, `${w.id}.html`);
+    return !fs.existsSync(datei) || fs.readFileSync(datei, 'utf8') !== seite(w, s);
+  }));
+  if (alt.length) console.log(`Hinweis: Seiten zum Teilen fehlen oder sind veraltet (${alt.map(w => w.id).join(', ')}). Abhilfe: node werkzeug/teilen.js`);
+}
 if (fehler.length) {
   console.error(fehler.join('\n'));
   process.exit(1);

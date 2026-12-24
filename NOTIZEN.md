@@ -10,7 +10,7 @@
 - Jedes Wort vor dem Eintragen an einer Quelle prüfen und diese verlinken. Listen „unübersetzbarer Wörter“ schreiben voneinander ab.
 - Quellen lesen klappte über `https://kaikki.org/dictionary/<Language>/meaning/<1>/<2>/<wort>.html` (Wiktionary-Daten). Wiktionary selbst war oft nicht erreichbar.
 - Am 25.12.2026 wurden alle 50 Einträge noch einmal gegen ihre Quellen gelesen. `node werkzeug/links.js` findet tote Links (429 heißt nur: zu viele Anfragen).
-- Nach neuen Wörtern `node werkzeug/vorschau.js` laufen lassen, damit das Vorschaubild sie zeigt.
+- Nach neuen oder geänderten Wörtern `node werkzeug/vorschau.js` und `node werkzeug/teilen.js` laufen lassen (Letzteres malt nur fehlende Bilder; ein geändertes Wort mit seiner id angeben).
 - Umschreibungen sind von Claude formuliert, nicht zitiert. Zweifelhafte Wörter bekommen `zweifel: true` und eine ehrliche Erklärung.
 - GitHub Pages liefert den Branch `main` ab dem Hauptordner aus; `index.html` dort leitet nach `atlas/` weiter. Jeder Merge ist damit sofort öffentlich.
 - Bedienung ohne Maus: Auf der Karte ist nur der aktive Punkt mit Tab erreichbar, Pfeiltasten wechseln das Wort. Nach jedem Neuzeichnen des Blatts muss der Fokus auf der Überschrift landen, sonst geht er verloren.
