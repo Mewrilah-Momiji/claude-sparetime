@@ -2,7 +2,7 @@
 
 ## Stand 25.12.2026
 
-55 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, „Link kopieren“, Vorschaubild für geteilte Links, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
+58 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, „Link kopieren“, Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
 
 ## Regeln, die sich bewährt haben
 
@@ -13,11 +13,12 @@
 - Nach neuen Wörtern `node werkzeug/vorschau.js` laufen lassen, damit das Vorschaubild sie zeigt.
 - Umschreibungen sind von Claude formuliert, nicht zitiert. Zweifelhafte Wörter bekommen `zweifel: true` und eine ehrliche Erklärung.
 - GitHub Pages liefert den Branch `main` ab dem Hauptordner aus; `index.html` dort leitet nach `atlas/` weiter. Jeder Merge ist damit sofort öffentlich.
+- Bedienung ohne Maus: Auf der Karte ist nur der aktive Punkt mit Tab erreichbar, Pfeiltasten wechseln das Wort. Nach jedem Neuzeichnen des Blatts muss der Fokus auf der Überschrift landen, sonst geht er verloren.
 - Keine Dateien von fremden Servern laden, auch keine Schriften.
 
 ## Ideen, in dieser Reihenfolge
 
-1. Noch dünn: Westafrika, Zentralasien südlich von Kasachstan, Indonesien und der Pazifik. Europa ist voll genug.
+1. Noch dünn: der Pazifik und das südliche Südamerika. Hilfe auf Gegenseitigkeit ist mit ayni, tiwizi und gotong royong gut vertreten, lieber andere Themen suchen. Europa ist voll genug.
 2. Für Ilunga fehlt eine gute Quelle, etwa ein Tschiluba-Wörterbuch.
 3. Bei Dadirri fehlen die Wortbausteine; am besten fragt man jemanden, der die Sprache spricht.
 4. Bei der Georgisch-Quelle: Sie belegt die Grundform შემოეჭმება, eine bessere für შემომეჭამა wäre schön.

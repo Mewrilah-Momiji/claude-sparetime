@@ -23,7 +23,10 @@
 body{margin:0;background:var(--meer);color:var(--ink);font:17px/1.5 "Rethink Sans","Noto Sans JP","Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gelb);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.unten :focus-visible{outline-color:var(--gelb)}
+.blatt [tabindex='-1']:focus{outline:none}
+.stumm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .buehne{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);height:max(640px,100vh)}
 .karte{position:relative;overflow:hidden;display:flex;flex-direction:column}
 #umschalter{flex:none}
@@ -72,9 +75,13 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 .fuss{display:flex;justify-content:space-between;align-items:center;gap:12px}.fuss .link{font:inherit;width:60%;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;background:none;color:inherit}.fuss button{flex:none;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .zweifel{background:var(--gelb);color:var(--tief);padding:12px 14px;border-radius:6px}
 .nav{display:flex;justify-content:space-between;gap:8px;margin-top:auto}
-.unten{background:var(--tief);color:#ffdfe7;padding:48px 28px 56px}
+.unten{color-scheme:dark;background:var(--tief);color:#ffdfe7;padding:48px 28px 56px}
 .unten>div{max-width:1184px;margin:auto}
 .unten h2{font-size:32px;line-height:1.1;font-weight:800;margin-bottom:20px}
+.suche{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:24px}
+.suche label{font-weight:700}
+.suche input{font:inherit;flex:0 1 340px;min-height:44px;padding:0 16px;border:2px solid #ffdfe7;border-radius:22px;background:none;color:inherit}
+.liste [hidden]{display:none}
 .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 28px;list-style:none}
 .liste a{display:block;padding:14px 0;border-top:1px solid #8a3355;text-decoration:none;height:100%}
 .liste b{display:block;font-size:22px;color:var(--gelb)}
@@ -91,10 +98,12 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
     <div class="feld"><svg id="karte"><path class="land" id="land"/><g id="boegen"></g><g id="nachbarn"></g><g id="pins"></g></svg>
     <div class="zoom"><button id="rein" aria-label="Näher heran">+</button><button id="raus" aria-label="Weiter weg">−</button><button id="welt">Ganze Karte</button></div></div>
   </section>
-  <article class="blatt" id="blatt" aria-live="polite"></article>
+  <article class="blatt" id="blatt"></article>
+  <p class="stumm" id="ansage" role="status"></p>
 </main>
 <section class="unten"><div>
   <h2 id="alle">Alle Wörter im Atlas</h2>
+  <div class="suche"><label for="suche" id="suchen">Suchen</label><input type="search" id="suche" autocomplete="off"><span id="gefunden" role="status"></span></div>
   <ul class="liste" id="liste"></ul>
   <p class="hinweis" id="hinweis">„Unübersetzbar“ ist selten ganz wahr: Jede Sprache kann alles sagen, manche brauchen nur länger. Bedeutung und Herkunft sind an den verlinkten Quellen geprüft. Die Umschreibungen hat Claude formuliert, und die Punkte markieren eine Sprache nur ungefähr.</p>
 </div></section>
@@ -112,13 +121,13 @@ const TEXTE = {
     alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'English', raetsel: 'Rätsel', frage: 'Welches Wort ist gemeint?', tipp: 'Tippe auf die Karte oder auf eine Antwort.', richtig: 'Richtig!', falsch: 'Leider nein. Gesucht war:', stand: (r, n) => `${r} von ${n} richtig`, naechste: 'Nächste Frage', ansehen: 'Wort ansehen',
     touren: 'Thementouren', von: 'von',
     themen: { alle: 'Alle Wörter', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
-    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
+    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
     sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
   en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
     alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Deutsch', raetsel: 'Quiz', frage: 'Which word is it?', tipp: 'Tap the map or one of the answers.', richtig: 'Correct!', falsch: 'Not quite. It was:', stand: (r, n) => `${r} of ${n} correct`, naechste: 'Next question', ansehen: 'See the word',
     touren: 'Themed tours', von: 'of',
     themen: { alle: 'All words', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
-    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
+    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
     sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
 };
 let sprache = /^de/i.test(navigator.language) ? 'de' : 'en';
@@ -139,7 +148,7 @@ function uebersetze() {
   const t = TEXTE[sprache], woerter = WOERTER.map(fassung);
   document.documentElement.lang = sprache;
   document.title = t.name;
-  for (const id of ['titel', 'welt', 'alle', 'hinweis', 'umschalter']) $(id).textContent = t[id];
+  for (const id of ['titel', 'welt', 'alle', 'suchen', 'hinweis', 'umschalter']) $(id).textContent = t[id];
   for (const id of ['rahmen', 'rein', 'raus']) $(id).setAttribute('aria-label', t[id]);
   $('umschalter').lang = sprache === 'de' ? 'en' : 'de';
   $('pins').innerHTML = woerter.map((w, i) => `<a class="pin" href="#${w.id}" aria-label="${esc(w.wort)}, ${esc(w.sprache)}"><g transform="translate(${punkte[i]})"><circle class="ziel"/><circle class="punkt"/></g><text>${esc(w.wort)}</text></a>`).join('');
@@ -152,10 +161,31 @@ uebersetze();
 
 // Nummern der Wörter auf der aktuellen Tour.
 const tour = () => WOERTER.flatMap((w, i) => thema === 'alle' || w.thema === thema ? [i] : []);
+// Suche ohne Rücksicht auf Akzente und Sonderzeichen, in beiden Sprachen zugleich.
+const schlicht = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u02bb’'‑-]/g, '').replace(/ø/g, 'o').replace(/ð/g, 'd').replace(/ß/g, 'ss');
+const suchtexte = WOERTER.map(w => {
+  const e = ENGLISCH[w.id] || {};
+  return schlicht([w.wort, w.schrift, w.sprache, w.sinn, e.wort, e.sprache, e.sinn].filter(Boolean).join(' '));
+});
+function siebe() {
+  const teile = schlicht($('suche').value).split(/\s+/).filter(Boolean), dabei = tour();
+  let n = 0;
+  [...$('liste').children].forEach((el, i) => {
+    el.hidden = !dabei.includes(i) || !teile.every(s => suchtexte[i].includes(s));
+    if (!el.hidden) n++;
+  });
+  $('gefunden').textContent = teile.length ? TEXTE[sprache].gefunden(n) : '';
+}
+$('suche').addEventListener('input', siebe);
 function zeigeTour() {
   const t = TEXTE[sprache], dabei = tour();
   for (const b of $('themen').children) b.setAttribute('aria-pressed', frage ? 'raetsel' in b.dataset : b.dataset.thema === thema);
-  for (const id of ['pins', 'liste']) [...$(id).children].forEach((el, i) => id === 'pins' ? el.classList.toggle('fern', !(frage ? frage.auswahl : dabei).includes(i)) : el.hidden = !dabei.includes(i));
+  [...$('pins').children].forEach((el, i) => {
+    el.classList.toggle('fern', !(frage ? frage.auswahl : dabei).includes(i));
+    // Nur der aktive Punkt ist mit Tab erreichbar, die Pfeiltasten führen von dort weiter.
+    el.setAttribute('tabindex', !frage && i === aktiv ? 0 : -1);
+  });
+  siebe();
   $('alle').textContent = thema === 'alle' ? t.alle : t.themen[thema];
 }
 
@@ -226,6 +256,7 @@ function neueFrage() {
   frage = { auswahl, richtig: auswahl[Math.floor(Math.random() * 4)], antwort: null };
   thema = 'alle';
   zeigeFrage();
+  $('blatt').firstElementChild.focus({ preventScroll: true });
   fliege(welt());
 }
 function zeigeFrage() {
@@ -236,7 +267,7 @@ function zeigeFrage() {
   $('boegen').innerHTML = $('nachbarn').innerHTML = '';
   [...$('pins').children].forEach((el, i) => { el.classList.remove('doppelt'); el.classList.toggle('aktiv', !offen && i === richtig); });
   $('blatt').innerHTML = `
-    <div><p>${t.frage}</p><p class="sinn gross">${esc(w.sinn)}</p></div>
+    <div tabindex="-1"><p>${t.frage}</p><p class="sinn gross">${esc(w.sinn)}</p></div>
     ${offen ? `<p>${t.tipp}</p>` : `<p class="zweifel"><b>${antwort === richtig ? t.richtig : `${t.falsch} ${esc(w.wort)}`}</b></p>`}
     <div class="antworten">${auswahl.map(i => {
       const a = fassung(WOERTER[i]);
@@ -253,10 +284,13 @@ function antworte(i) {
   gefragt++;
   if (i === frage.richtig) treffer++;
   zeigeFrage();
+  $('ansage').textContent = $('blatt').querySelector('.zweifel').textContent;
   $('blatt').querySelector('[data-weiter]').focus({ preventScroll: true });
 }
 
 function zeige(i, reise) {
+  // Vor dem Neuzeichnen merken, wo der Fokus war, damit er nicht verloren geht.
+  const vorher = document.activeElement, imBlatt = reise && !!vorher?.closest('#blatt, #liste'), aufKarte = reise && !!vorher?.closest('#pins');
   frage = null;
   if (!tour().includes(i)) thema = 'alle';
   aktiv = i;
@@ -266,20 +300,24 @@ function zeige(i, reise) {
   [...$('pins').children].forEach((el, j) => el.classList.toggle('aktiv', j === i));
   // Nachbarn mit eigenem Eintrag verlinken und ihren Punkt nicht doppelt zeigen.
   const eigene = w.nachbarn.map(a => WOERTER.findIndex((v, j) => j !== i && v.wort.toLowerCase() === a[0].toLowerCase()));
+  const namen = w.nachbarn.map((a, j) => eigene[j] < 0 ? a[0] : fassung(WOERTER[eigene[j]]).wort);
   [...$('pins').children].forEach((el, j) => el.classList.toggle('doppelt', eigene.includes(j)));
   $('boegen').innerHTML = n.map(q => `M${p}Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - Math.hypot(p[0] - q[0], p[1] - q[1]) * .25} ${q}`)
     .map(d => `<path class="bogen grund" d="${d}"/><path class="bogen" d="${d}"/>`).join('');
-  $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(w.nachbarn[j][0])}</text></g>`).join('');
+  $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(namen[j])}</text></g>`).join('');
   const davor = fassung(WOERTER[dabei.at(platz - 1)]), danach = fassung(WOERTER[dabei[(platz + 1) % dabei.length]]);
   $('blatt').innerHTML = `
-    <div><p>${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
+    <div><p>${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}" tabindex="-1">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
     <dl class="teile">${w.teile.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     <p${w.zweifel ? ' class="zweifel"' : ''}>${esc(w.text)}</p>
-    ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map((a, j) => `<li><b>${eigene[j] < 0 ? esc(a[0]) : `<a href="#${WOERTER[eigene[j]].id}">${esc(a[0])}</a>`}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
+    ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map((a, j) => `<li><b>${eigene[j] < 0 ? esc(namen[j]) : `<a href="#${WOERTER[eigene[j]].id}">${esc(namen[j])}</a>`}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
     <div><h3>${t.brauchen}</h3><ul>${Object.entries(w.saetze).map(([c, s]) => `<li class="satz"><b>${s.split(/\s+/).length}</b><div><span>${t.sprachen[c]}</span><span lang="${c}">${esc(s)}</span></div></li>`).join('')}</ul></div>
     <div class="fuss"><p class="klein">${t.quelle}: <a href="${esc(encodeURI(w.quelle[1]))}">${esc(w.quelle[0])}</a></p><button data-link="${w.id}">${t.kopieren}</button></div>
     <nav class="nav" aria-label="${t.wandern}"><a href="#${davor.id}" aria-label="${t.zurueck} ${esc(davor.wort)}">←</a><a href="#${danach.id}">${t.weiter}: ${esc(danach.wort)}</a></nav>`;
   $('blatt').scrollTop = 0;
+  if (imBlatt) $('blatt').querySelector('h2').focus({ preventScroll: true });
+  else if (reise) $('ansage').textContent = `${w.wort}, ${w.sprache}. ${w.sinn}`;
+  if (aufKarte) $('pins').children[i].focus({ preventScroll: true });
   if (reise) fliege(rahmen([p, ...n], svg.clientWidth > 600 ? 260 : 170)); else zeichne();
 }
 function nachAdresse() {
@@ -325,7 +363,7 @@ $('themen').addEventListener('click', e => {
   fliege(welt());
 });
 addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input')) return;
   const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   const dabei = tour();
   if (d && !frage) location.hash = WOERTER[dabei.at((dabei.indexOf(aktiv) + d) % dabei.length)].id;
