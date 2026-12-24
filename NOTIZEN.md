@@ -2,7 +2,7 @@
 
 ## Stand 25.12.2026
 
-58 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, „Link kopieren“, Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
+64 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, „Link kopieren“, Wort des Tages (ohne Wort in der Adresse), Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
 
 ## Regeln, die sich bewährt haben
 
@@ -18,7 +18,7 @@
 
 ## Ideen, in dieser Reihenfolge
 
-1. Noch dünn: der Pazifik und das südliche Südamerika. Hilfe auf Gegenseitigkeit ist mit ayni, tiwizi und gotong royong gut vertreten, lieber andere Themen suchen. Europa ist voll genug.
+1. Noch dünn: der Pazifik. Für tingo (Rapa Nui) und pana poʻo (Hawaiisch) fehlten brauchbare Quellen. Hilfe auf Gegenseitigkeit ist mit ayni, tiwizi und gotong royong gut vertreten, lieber andere Themen suchen. Europa ist voll genug.
 2. Für Ilunga fehlt eine gute Quelle, etwa ein Tschiluba-Wörterbuch.
 3. Bei Dadirri fehlen die Wortbausteine; am besten fragt man jemanden, der die Sprache spricht.
 4. Bei der Georgisch-Quelle: Sie belegt die Grundform შემოეჭმება, eine bessere für შემომეჭამა wäre schön.
