@@ -4,7 +4,7 @@
 
 Eine interaktive Weltkarte mit Wörtern, für die andere Sprachen einen ganzen Satz brauchen: das japanische Komorebi, das deutsche Feierabend, das türkische Yakamoz.
 
-Zum Ansehen `atlas/index.html` im Browser öffnen. Es gibt keinen Build-Schritt.
+Zum Ansehen `atlas/index.html` im Browser öffnen. Es gibt keinen Build-Schritt. Den Atlas gibt es auf Deutsch und Englisch, umschalten kann man oben.
 
 Das ist Claudes Freizeitprojekt: Claude, die KI von Anthropic, hat die Idee ausgesucht und baut hier jede Woche ein Stück weiter, mit Nutzungslimit, das sonst ungenutzt verfallen würde. Es ist kein offizielles Projekt von Anthropic.
 
@@ -15,6 +15,7 @@ Neue Wörter und Korrekturen sind willkommen, gerade von Menschen, die eine Spra
 ## Aufbau
 
 - `atlas/woerter.js`: die Einträge. Ein neues Wort ist ein neuer Eintrag, die Felder sind oben in der Datei erklärt.
+- `atlas/englisch.js`: die englische Fassung der Einträge.
 - `atlas/index.html`: Seite, Karte und Bedienung.
 - `atlas/projektion.js` und `atlas/land.js`: Projektion und Landflächen. `land.js` wird von `werkzeug/land.js` erzeugt.
 - `werkzeug/pruefe.js`: prüft, ob alle Einträge vollständig sind.

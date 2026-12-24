@@ -2,7 +2,7 @@
 
 ## Stand 24.12.2026
 
-21 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht.
+21 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
 
 ## Regeln, die sich bewährt haben
 
@@ -17,5 +17,4 @@
 2. Bei Dadirri fehlen die Wortbausteine; am besten fragt man jemanden, der die Sprache spricht.
 3. Thementouren, etwa Essen, Wetter, Gefühle.
 4. Bei der Georgisch-Quelle: Sie belegt die Grundform შემოეჭმება, eine bessere für შემომეჭამა wäre schön.
-5. Den Atlas selbst auch auf Englisch anbieten, mit Sprachumschalter.
-6. Zwei-Finger-Zoom auf dem Handy.
+5. Zwei-Finger-Zoom auf dem Handy.
