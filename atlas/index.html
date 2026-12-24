@@ -56,6 +56,7 @@ button:hover,.nav a:hover{background:var(--gelb);color:var(--tief)}
 .blatt{background:var(--blatt);padding:28px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
 .blatt h2{font-size:clamp(30px,3vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
 .schrift{font-size:24px;font-weight:500}
+.laut{position:relative;font-family:"Noto Sans","Segoe UI",system-ui,sans-serif}
 .sinn{font-size:21px;line-height:1.35;font-weight:700;margin-top:10px;text-wrap:pretty}
 .gross{font-size:clamp(26px,2.4vw,32px);line-height:1.2}
 .antworten{display:grid;gap:8px}
@@ -121,13 +122,13 @@ const TEXTE = {
     alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'English', raetsel: 'Rätsel', frage: 'Welches Wort ist gemeint?', tipp: 'Tippe auf die Karte oder auf eine Antwort.', richtig: 'Richtig!', falsch: 'Leider nein. Gesucht war:', stand: (r, n) => `${r} von ${n} richtig`, naechste: 'Nächste Frage', ansehen: 'Wort ansehen',
     touren: 'Thementouren', von: 'von',
     themen: { alle: 'Alle Wörter', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
-    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', heute: 'Wort des Tages', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
+    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', aussprache: 'Aussprache:', heute: 'Wort des Tages', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
     sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
   en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
     alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Deutsch', raetsel: 'Quiz', frage: 'Which word is it?', tipp: 'Tap the map or one of the answers.', richtig: 'Correct!', falsch: 'Not quite. It was:', stand: (r, n) => `${r} of ${n} correct`, naechste: 'Next question', ansehen: 'See the word',
     touren: 'Themed tours', von: 'of',
     themen: { alle: 'All words', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
-    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', heute: 'Word of the day', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
+    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', aussprache: 'Pronunciation:', heute: 'Word of the day', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
     sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
 };
 let sprache = /^de/i.test(navigator.language) ? 'de' : 'en';
@@ -311,7 +312,7 @@ function zeige(i, reise) {
   $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(namen[j])}</text></g>`).join('');
   const davor = fassung(WOERTER[dabei.at(platz - 1)]), danach = fassung(WOERTER[dabei[(platz + 1) % dabei.length]]);
   $('blatt').innerHTML = `
-    <div><p>${i === tageswort && !location.hash ? `<b>${t.heute}</b> · ` : ''}${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}" tabindex="-1">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
+    <div><p>${i === tageswort && !location.hash ? `<b>${t.heute}</b> · ` : ''}${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}" tabindex="-1">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}${w.aussprache ? `<p class="laut"><span class="stumm">${t.aussprache} </span><span lang="und-fonipa">${esc(w.aussprache)}</span></p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
     <dl class="teile">${w.teile.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     <p${w.zweifel ? ' class="zweifel"' : ''}>${esc(w.text)}</p>
     ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map((a, j) => `<li><b>${eigene[j] < 0 ? esc(namen[j]) : `<a href="#${WOERTER[eigene[j]].id}">${esc(namen[j])}</a>`}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}

@@ -24,6 +24,7 @@ Entries exist in German (`atlas/woerter.js`) and English (`atlas/englisch.js`). 
 | `thema` | Theme: `natur` (nature), `gefuehl` (feelings), `miteinander` (togetherness), `alltag` (everyday life) or `wurzeln` (roots) |
 | `wort` | The word as shown on the map, in Latin letters |
 | `schrift` | The original script, if it isn't Latin (optional) |
+| `aussprache` | Pronunciation in IPA, copied from the source, in `[ ]` or `/ /` (optional, never guessed) |
 | `sprache`, `code` | Name of the language and its language code |
 | `ort` | Rough location as `[latitude, longitude]` |
 | `sinn` | The meaning in one sentence |
