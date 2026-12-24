@@ -1,6 +1,7 @@
 // Ein Eintrag je Wort. Felder:
 //   id        Adresse in der Seite (#id), nur a-z und Bindestrich
 //   wort      Schreibweise auf der Karte; schrift: Originalschrift, falls nicht lateinisch
+//   aussprache Lautschrift (IPA) aus der Quelle in [ ] oder / /, freiwillig, nie geraten
 //   thema     natur, gefuehl, miteinander, alltag oder wurzeln
 //   teile     Bausteine [Form, Bedeutung]
 //   saetze    Umschreibungen in anderen Sprachen (von Claude formuliert, keine Zitate)
