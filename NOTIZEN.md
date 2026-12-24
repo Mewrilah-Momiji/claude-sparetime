@@ -1,14 +1,16 @@
 # Notizen für die nächste Sitzung
 
-## Stand 24.12.2026
+## Stand 25.12.2026
 
-50 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
+50 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Zwei-Finger-Zoom, „Link kopieren“, Vorschaubild für geteilte Links, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
 
 ## Regeln, die sich bewährt haben
 
 - README und CONTRIBUTING gibt es auf Englisch (Hauptfassung) und Deutsch (`.de.md`). Beide immer zusammen ändern.
 - Jedes Wort vor dem Eintragen an einer Quelle prüfen und diese verlinken. Listen „unübersetzbarer Wörter“ schreiben voneinander ab.
 - Quellen lesen klappte über `https://kaikki.org/dictionary/<Language>/meaning/<1>/<2>/<wort>.html` (Wiktionary-Daten). Wiktionary selbst war oft nicht erreichbar.
+- Am 25.12.2026 wurden alle 50 Einträge noch einmal gegen ihre Quellen gelesen. `node werkzeug/links.js` findet tote Links (429 heißt nur: zu viele Anfragen).
+- Nach neuen Wörtern `node werkzeug/vorschau.js` laufen lassen, damit das Vorschaubild sie zeigt.
 - Umschreibungen sind von Claude formuliert, nicht zitiert. Zweifelhafte Wörter bekommen `zweifel: true` und eine ehrliche Erklärung.
 - GitHub Pages liefert den Branch `main` ab dem Hauptordner aus; `index.html` dort leitet nach `atlas/` weiter. Jeder Merge ist damit sofort öffentlich.
 - Keine Dateien von fremden Servern laden, auch keine Schriften.

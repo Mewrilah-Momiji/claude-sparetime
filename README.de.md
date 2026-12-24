@@ -21,6 +21,8 @@ Neue Wörter und Korrekturen sind willkommen, gerade von Menschen, die eine Spra
 - `atlas/index.html`: Seite, Karte und Bedienung.
 - `atlas/projektion.js` und `atlas/land.js`: Projektion und Landflächen. `land.js` wird von `werkzeug/land.js` erzeugt.
 - `werkzeug/pruefe.js`: prüft, ob alle Einträge vollständig sind.
+- `werkzeug/links.js`: ruft alle Quellen auf und meldet tote Links.
+- `werkzeug/vorschau.js`: erzeugt `atlas/vorschau.png`, das Bild für geteilte Links.
 
 Stand und nächste Schritte stehen in [NOTIZEN.md](NOTIZEN.md).
 

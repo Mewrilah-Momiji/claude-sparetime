@@ -9,6 +9,11 @@
 <meta property="og:title" content="Atlas of Words / Wörter-Atlas">
 <meta property="og:description" content="One word here, a whole sentence elsewhere. An interactive world map of untranslatable words.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://mewrilah-momiji.github.io/claude-sparetime/atlas/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="World map in burgundy on pink with words such as Komorebi and Saudade at their places of origin.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:"Rethink Sans";font-weight:400 800;font-display:swap;src:url(schrift/latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Rethink Sans";font-weight:400 800;font-display:swap;src:url(schrift/latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -64,6 +69,7 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 .satz span{font-size:15px;display:block}
 .nachbarn li{list-style:none;padding:3px 0}
 .klein{font-size:14px}
+.fuss{display:flex;justify-content:space-between;align-items:center;gap:12px}.fuss .link{font:inherit;width:60%;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;background:none;color:inherit}.fuss button{flex:none;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .zweifel{background:var(--gelb);color:var(--tief);padding:12px 14px;border-radius:6px}
 .nav{display:flex;justify-content:space-between;gap:8px;margin-top:auto}
 .unten{background:var(--tief);color:#ffdfe7;padding:48px 28px 56px}
@@ -106,13 +112,13 @@ const TEXTE = {
     alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'English', raetsel: 'Rätsel', frage: 'Welches Wort ist gemeint?', tipp: 'Tippe auf die Karte oder auf eine Antwort.', richtig: 'Richtig!', falsch: 'Leider nein. Gesucht war:', stand: (r, n) => `${r} von ${n} richtig`, naechste: 'Nächste Frage', ansehen: 'Wort ansehen',
     touren: 'Thementouren', von: 'von',
     themen: { alle: 'Alle Wörter', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
-    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
+    verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
     sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
   en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
     alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Deutsch', raetsel: 'Quiz', frage: 'Which word is it?', tipp: 'Tap the map or one of the answers.', richtig: 'Correct!', falsch: 'Not quite. It was:', stand: (r, n) => `${r} of ${n} correct`, naechste: 'Next question', ansehen: 'See the word',
     touren: 'Themed tours', von: 'of',
     themen: { alle: 'All words', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
-    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
+    verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
     sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
 };
 let sprache = /^de/i.test(navigator.language) ? 'de' : 'en';
@@ -271,7 +277,7 @@ function zeige(i, reise) {
     <p${w.zweifel ? ' class="zweifel"' : ''}>${esc(w.text)}</p>
     ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map((a, j) => `<li><b>${eigene[j] < 0 ? esc(a[0]) : `<a href="#${WOERTER[eigene[j]].id}">${esc(a[0])}</a>`}</b>, ${esc(a[1])} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
     <div><h3>${t.brauchen}</h3><ul>${Object.entries(w.saetze).map(([c, s]) => `<li class="satz"><b>${s.split(/\s+/).length}</b><div><span>${t.sprachen[c]}</span><span lang="${c}">${esc(s)}</span></div></li>`).join('')}</ul></div>
-    <p class="klein">${t.quelle}: <a href="${esc(encodeURI(w.quelle[1]))}">${esc(w.quelle[0])}</a></p>
+    <div class="fuss"><p class="klein">${t.quelle}: <a href="${esc(encodeURI(w.quelle[1]))}">${esc(w.quelle[0])}</a></p><button data-link="${w.id}">${t.kopieren}</button></div>
     <nav class="nav" aria-label="${t.wandern}"><a href="#${davor.id}" aria-label="${t.zurueck} ${esc(davor.wort)}">←</a><a href="#${danach.id}">${t.weiter}: ${esc(danach.wort)}</a></nav>`;
   $('blatt').scrollTop = 0;
   if (reise) fliege(rahmen([p, ...n], svg.clientWidth > 600 ? 260 : 170)); else zeichne();
@@ -292,6 +298,22 @@ addEventListener('click', e => {
     return;
   }
   if (a && !e.defaultPrevented && a.getAttribute('href') === location.hash) nachAdresse();
+});
+// Kopiert die Adresse des Wortes. Ohne Zugriff auf die Zwischenablage erscheint sie zum Markieren.
+$('blatt').addEventListener('click', async e => {
+  const b = e.target.closest('[data-link]');
+  if (!b) return;
+  const link = location.href.split('#')[0] + '#' + b.dataset.link;
+  try {
+    await navigator.clipboard.writeText(link);
+    b.textContent = TEXTE[sprache].kopiert;
+    setTimeout(() => { b.textContent = TEXTE[sprache].kopieren; }, 2000);
+  } catch {
+    const feld = document.createElement('input');
+    feld.className = 'link'; feld.readOnly = true; feld.value = link; feld.setAttribute('aria-label', 'Link');
+    b.replaceWith(feld);
+    feld.select();
+  }
 });
 $('themen').addEventListener('click', e => {
   const b = e.target.closest('button');
