@@ -1,0 +1,36 @@
+// Aufnahmen zum Anhören, nach id. Sie kommen beim Anhören direkt von Wikimedia Commons.
+// ton: Adresse der MP3-Fassung, wer: Urheber, lizenz: [Name, Adresse], seite: Seite der Aufnahme.
+// Für jede Aufnahme gilt ihre eigene Lizenz, nicht die MIT-Lizenz des Projekts.
+// Neue Aufnahmen nur mit freier Lizenz (CC0, CC BY, CC BY-SA), aus der richtigen Sprache und mit Namensnennung.
+const TOENE = {
+  feierabend: { wer: 'Jeuwre', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:De-Feierabend.ogg',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/De-Feierabend.ogg/De-Feierabend.ogg.mp3' },
+  saudade: { wer: 'Delta Atelo', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q5146_(por)-Delta_Atelo-saudade.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/LL-Q5146_%28por%29-Delta_Atelo-saudade.wav/LL-Q5146_%28por%29-Delta_Atelo-saudade.wav.mp3' },
+  pole: { wer: 'Waithera Were', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Sw-ke-pole.flac',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Sw-ke-pole.flac/Sw-ke-pole.flac.mp3' },
+  uitwaaien: { wer: 'Marcel Coenders', lizenz: ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Nl-uitwaaien.ogg',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Nl-uitwaaien.ogg/Nl-uitwaaien.ogg.mp3' },
+  hiraeth: { wer: 'Christopher Griffits', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Cy-hiraeth.ogg',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Cy-hiraeth.ogg/Cy-hiraeth.ogg.mp3' },
+  depaysement: { wer: 'LoquaxFR', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-dépaysement.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/LL-Q150_%28fra%29-LoquaxFR-d%C3%A9paysement.wav/LL-Q150_%28fra%29-LoquaxFR-d%C3%A9paysement.wav.mp3' },
+  serendipity: { wer: 'Soundguys', lizenz: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], seite: 'https://commons.wikimedia.org/wiki/File:En-uk-serendipity.ogg',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/En-uk-serendipity.ogg/En-uk-serendipity.ogg.mp3' },
+  yakamoz: { wer: 'Wreaderick', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q256_(tur)-Wreaderick-yakamoz.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/LL-Q256_%28tur%29-Wreaderick-yakamoz.wav/LL-Q256_%28tur%29-Wreaderick-yakamoz.wav.mp3' },
+  awos: { wer: 'Balamutick', lizenz: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Ru-авось.ogg',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/59/Ru-%D0%B0%D0%B2%D0%BE%D1%81%D1%8C.ogg/Ru-%D0%B0%D0%B2%D0%BE%D1%81%D1%8C.ogg.mp3' },
+  backpfeifengesicht: { wer: 'Lars Engelmann', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:De-Backpfeifengesicht.ogg',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/De-Backpfeifengesicht.ogg/De-Backpfeifengesicht.ogg.mp3' },
+  utani: { wer: 'Waithera Were', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Sw-ke-utani.flac',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Sw-ke-utani.flac/Sw-ke-utani.flac.mp3' },
+  'kolay-gelsin': { wer: 'Astacoid', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Tr-kolay_gelsin.webm',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a2/Tr-kolay_gelsin.webm/Tr-kolay_gelsin.webm.mp3' },
+  puente: { wer: 'AdrianAbdulBaha', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q1321_(spa)-AdrianAbdulBaha-puente.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e0/LL-Q1321_%28spa%29-AdrianAbdulBaha-puente.wav/LL-Q1321_%28spa%29-AdrianAbdulBaha-puente.wav.mp3' },
+  madrugar: { wer: 'Emanuelps27', lizenz: ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q1321_(spa)-Emanuelps27-madrugar.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/LL-Q1321_%28spa%29-Emanuelps27-madrugar.wav/LL-Q1321_%28spa%29-Emanuelps27-madrugar.wav.mp3' },
+  flaner: { wer: 'WikiLucas00', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-flâner.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/LL-Q150_%28fra%29-WikiLucas00-fl%C3%A2ner.wav/LL-Q150_%28fra%29-WikiLucas00-fl%C3%A2ner.wav.mp3' },
+};

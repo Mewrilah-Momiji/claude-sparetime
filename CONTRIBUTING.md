@@ -42,6 +42,8 @@ Entries exist in German (`atlas/woerter.js`), English (`atlas/englisch.js`) and 
 - **Honesty.** If the meaning is disputed, set `zweifel: true` and explain why in the text.
 - **Respect.** No mocking of languages or the people who speak them.
 
-If you speak the language yourself, please mention it. Corrections to existing entries are just as valuable as new words.
+If you speak the language yourself, a recording of the word would be wonderful. Upload it to [Wikimedia Commons](https://commons.wikimedia.org/) under a free licence and send us the link; we credit you by name next to the "Listen" button.
+
+If you speak the language yourself, please also mention it. Corrections to existing entries are just as valuable as new words.
 
 Every suggestion is reviewed before it is merged, which can take a few weeks. Contributions are licensed under the project's [MIT license](LICENSE).

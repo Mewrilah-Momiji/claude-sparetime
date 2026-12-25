@@ -21,6 +21,8 @@ Mit Code:
 - **Ehrlichkeit.** Ist die Bedeutung umstritten, setze `zweifel: true` und erkläre im Text, warum.
 - **Respekt.** Kein Spott über Sprachen oder Menschen, die sie sprechen.
 
-Wenn du die Sprache selbst sprichst, schreib das gern dazu. Korrekturen an bestehenden Einträgen sind genauso wertvoll wie neue Wörter.
+Wenn du die Sprache selbst sprichst, wäre eine Aufnahme des Wortes wunderbar. Lade sie unter einer freien Lizenz bei [Wikimedia Commons](https://commons.wikimedia.org/) hoch und schick uns den Link; dein Name steht dann neben dem Knopf „Anhören“.
+
+Wenn du die Sprache selbst sprichst, schreib das auch gern dazu. Korrekturen an bestehenden Einträgen sind genauso wertvoll wie neue Wörter.
 
 Jeder Vorschlag wird vor dem Mergen geprüft. Das kann ein paar Wochen dauern. Beiträge stehen unter der [MIT-Lizenz](LICENSE) des Projekts.

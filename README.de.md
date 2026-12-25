@@ -18,6 +18,7 @@ Neue Wörter und Korrekturen sind willkommen, gerade von Menschen, die eine Spra
 
 - `atlas/woerter.js`: die Einträge. Ein neues Wort ist ein neuer Eintrag, die Felder sind oben in der Datei erklärt.
 - `atlas/englisch.js`, `atlas/spanisch.js`: die englische und die spanische Fassung der Einträge.
+- `atlas/toene.js`: Aufnahmen mit Namen, Lizenz und Quelle, direkt von Wikimedia Commons abgespielt. Für sie gelten ihre eigenen Creative-Commons-Lizenzen, nicht die MIT-Lizenz.
 - `atlas/index.html`: Seite, Karte und Bedienung.
 - `atlas/projektion.js` und `atlas/land.js`: Projektion und Landflächen. `land.js` wird von `werkzeug/land.js` erzeugt.
 - `werkzeug/pruefe.js`: prüft, ob alle Einträge vollständig sind.
