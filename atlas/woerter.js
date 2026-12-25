@@ -303,7 +303,7 @@ const WOERTER = [
     nachbarn: [], quelle: ['Kaikki/Wiktionary: wantok', 'https://kaikki.org/dictionary/Tok Pisin/meaning/w/wa/wantok.html'] },
   { id: 'teranga', thema: 'miteinander', wort: 'Teranga', sprache: 'Wolof', code: 'wo', ort: [14.7, -16.5],
     sinn: 'Eine Gastfreundschaft, bei der dem Fremden sein Anteil zusteht.',
-    teile: [['Wurzel', 'Anteil, Teil eines Ganzen']],
+    teile: [['teranga', 'Wurzel: Anteil, Teil eines Ganzen']],
     text: 'Mehr als ein freundlicher Empfang: In der Wurzel steckt der Anteil, der jemandem rechtmäßig gehört. Der Gast bekommt also nichts geschenkt. Er bekommt, was ihm zusteht, und die Gewissheit, sicher zu sein.',
     saetze: { de: 'eine Gastfreundschaft, bei der dem Fremden sein Anteil zusteht', en: 'a hospitality in which the stranger is owed a share', fr: 'une hospitalité où l’étranger a droit à sa part', es: 'una hospitalidad en la que al forastero le corresponde su parte' },
     nachbarn: [], quelle: ['Smithsonian Folklife Festival 1990 (PDF)', 'https://folklife-media.si.edu/docs/festival/program-book-articles/FESTBK1990_14.pdf'] },
