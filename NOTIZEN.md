@@ -14,7 +14,8 @@
 - Umschreibungen sind von Claude formuliert, nicht zitiert. Zweifelhafte Wörter bekommen `zweifel: true` und eine ehrliche Erklärung.
 - GitHub Pages liefert den Branch `main` ab dem Hauptordner aus; `index.html` dort leitet nach `atlas/` weiter. Jeder Merge ist damit sofort öffentlich.
 - Bedienung ohne Maus: Auf der Karte ist nur der aktive Punkt mit Tab erreichbar, Pfeiltasten wechseln das Wort. Nach jedem Neuzeichnen des Blatts muss der Fokus auf der Überschrift landen, sonst geht er verloren.
-- Keine Dateien von fremden Servern laden, auch keine Schriften.
+- Keine Dateien von fremden Servern laden, auch keine Schriften. Einzige Ausnahme sind die Aufnahmen: Sie kommen erst beim Klick auf „Anhören“ von Wikimedia Commons, weil sich die Dateien wegen der Abrufgrenze nicht herunterladen ließen. Wer sie einmal bekommt, legt sie besser lokal ab (dann im Hinweis „bearbeitet“ ergänzen, falls gekürzt).
+- Aufnahmen suchen: Dateiseiten bei Commons einzeln und langsam aufrufen, Sprache und Lizenz dort prüfen. Bei Hózhǫ́ gibt es eine Aufnahme, deren Lizenz auf eine fremde Seite zurückgeht und nicht belegt ist, deshalb fehlt sie.
 
 ## Ideen, in dieser Reihenfolge
 
