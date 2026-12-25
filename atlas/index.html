@@ -243,7 +243,9 @@ function zeichne() {
   sicht.x = Math.min(980, Math.max(20, sicht.x)); sicht.y = Math.min(500, Math.max(10, sicht.y));
   const k = sicht.b / B;
   svg.setAttribute('viewBox', `${sicht.x - sicht.b / 2} ${sicht.y - H * k / 2} ${sicht.b} ${H * k}`);
-  for (const c of svg.querySelectorAll('circle')) c.setAttribute('r', (c.matches('.ziel') ? 16 : c.matches('.punkt') ? 7 : 5) * k);
+  // Je weiter die Ansicht, desto kleiner die Punkte, sonst verdecken sie sich auf dem Handy.
+  const klein = Math.min(1, k ** -.45);
+  for (const c of svg.querySelectorAll('circle')) c.setAttribute('r', (c.matches('.ziel') ? 16 : c.matches('.aktiv .punkt') ? 7 : (c.matches('.punkt') ? 7 : 5) * klein) * k);
   beschrifte(k);
 }
 function fliege(ziel) {
@@ -461,12 +463,13 @@ $('umschalter').onchange = () => {
 
 // Ein Finger oder die Maus verschiebt, zwei Finger zoomen um ihre Mitte.
 const finger = new Map();
-let gezogen = false, letzte = null;
+let gezogen = false, letzte = null, mitFinger = false;
 function griff() {
   const [a, b] = [...finger.values()], r = svg.getBoundingClientRect();
   return b ? { x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top, abstand: Math.hypot(a.x - b.x, a.y - b.y) } : { x: a.x - r.left, y: a.y - r.top, abstand: 0 };
 }
 svg.addEventListener('pointerdown', e => {
+  mitFinger = e.pointerType === 'touch';
   if (e.isPrimary) { finger.clear(); gezogen = false; }
   if (finger.size === 2) return;
   finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -491,7 +494,22 @@ for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, e => {
   finger.delete(e.pointerId);
   if (finger.size) letzte = griff(); else svg.classList.remove('zieht');
 });
-svg.addEventListener('click', e => { if (gezogen) e.preventDefault(); gezogen = false; }, true);
+svg.addEventListener('click', e => {
+  if (gezogen) e.preventDefault();
+  else if (mitFinger && e.detail && e.target.closest('.pin')) tippe(e);
+  gezogen = false;
+}, true);
+// Ein Finger trifft im Gedränge oft mehrere Punkte. Dann holt der Tipp die Karte näher, statt zu raten; sonst zählt der nächste Punkt.
+function tippe(e) {
+  e.preventDefault();
+  const r = svg.getBoundingClientRect(), k = sicht.b / r.width;
+  const x = sicht.x + (e.clientX - r.left - r.width / 2) * k, y = sicht.y + (e.clientY - r.top - r.height / 2) * k;
+  const nah = [...$('pins').children].flatMap((el, i) => el.matches('.fern, .doppelt') ? [] : [{ i, d: Math.hypot(punkte[i][0] - x, punkte[i][1] - y) / k }]).sort((a, b) => a.d - b.d);
+  if (nah[1]?.d < 20 && nah[1].d - nah[0].d < 6 && sicht.b > 61) return fliege({ x, y, b: Math.max(60, sicht.b * .35) });
+  if (frage) return antworte(nah[0].i);
+  const ziel = '#' + WOERTER[nah[0].i].id;
+  if (location.hash === ziel) nachAdresse(); else location.hash = ziel;
+}
 svg.addEventListener('dragstart', e => e.preventDefault());
 
 const beobachter = new ResizeObserver(zeichne);
