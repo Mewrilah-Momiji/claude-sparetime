@@ -40,6 +40,7 @@ svg.zieht{cursor:grabbing}
 h1{font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .land{fill:var(--land)}
 .bogen{fill:none;stroke:var(--gelb);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-dasharray:6 5}
+.route{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
 .bogen.grund{stroke:var(--tief);stroke-width:6;stroke-dasharray:none}
 .pin circle{fill:var(--gelb);stroke:var(--tief);stroke-width:2;vector-effect:non-scaling-stroke}
 svg text{fill:var(--gelb);paint-order:stroke;stroke:var(--tief);stroke-linejoin:round;font-weight:700}
@@ -89,6 +90,7 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 .liste b{display:block;font-size:22px;color:var(--gelb)}
 .liste a:hover b{text-decoration:underline}
 .hinweis{max-width:66ch;margin-top:36px}
+@media(min-width:821px){.themen{flex-wrap:wrap}}
 @media(max-width:820px){.buehne{display:block;height:auto}.karte{height:62vh;min-height:400px}.kopf{padding:16px 16px 12px}.themen{padding:0 16px 12px}.zoom{left:16px;bottom:16px}.blatt{padding:24px 16px}.unten{padding:36px 16px 48px}}
 </style>
 </head>
@@ -123,19 +125,19 @@ const TEXTE = {
   de: { titel: $('titel').textContent, name: 'Wörter-Atlas', rahmen: 'Weltkarte der Wörter', rein: 'Näher heran', raus: 'Weiter weg', welt: 'Ganze Karte',
     alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'Sprache', raetsel: 'Rätsel', frage: 'Welches Wort ist gemeint?', tipp: 'Tippe auf die Karte oder auf eine Antwort.', richtig: 'Richtig!', falsch: 'Leider nein. Gesucht war:', stand: (r, n) => `${r} von ${n} richtig`, naechste: 'Nächste Frage', ansehen: 'Wort ansehen',
     touren: 'Thementouren', von: 'von',
-    themen: { alle: 'Alle Wörter', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
+    themen: { alle: 'Alle Wörter', reise: 'Weltreise', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
     netz: 'Verbindungen', netzTitel: 'Alles hängt zusammen', netzText: (n, m) => `${n} Linien laufen zwischen den Wörtern dieser Karte und ihren Verwandten. ${m} davon verbinden zwei Wörter, die beide im Atlas stehen. Tippe auf ein Wort, um es zu öffnen.`, verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', aussprache: 'Aussprache:', heute: 'Wort des Tages', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
     sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
   en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
     alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Language', raetsel: 'Quiz', frage: 'Which word is it?', tipp: 'Tap the map or one of the answers.', richtig: 'Correct!', falsch: 'Not quite. It was:', stand: (r, n) => `${r} of ${n} correct`, naechste: 'Next question', ansehen: 'See the word',
     touren: 'Themed tours', von: 'of',
-    themen: { alle: 'All words', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
+    themen: { alle: 'All words', reise: 'Round the world', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
     netz: 'Connections', netzTitel: 'Everything is connected', netzText: (n, m) => `${n} lines run between the words on this map and their relatives. ${m} of them join two words that are both in the atlas. Tap a word to open it.`, verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', aussprache: 'Pronunciation:', heute: 'Word of the day', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
     sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
   es: { titel: 'Una palabra aquí, una frase entera allá', name: 'Atlas de palabras', rahmen: 'Mapamundi de las palabras', rein: 'Acercar', raus: 'Alejar', welt: 'Mapa entero',
     alle: 'Todas las palabras del atlas', hinweis: '«Intraducible» rara vez es del todo cierto: cualquier lengua puede decirlo todo, solo que algunas necesitan más tiempo. Los significados y orígenes se han comprobado en las fuentes enlazadas. Las paráfrasis las ha escrito Claude, y los puntos sitúan cada lengua solo de forma aproximada.', umschalter: 'Idioma', raetsel: 'Adivina', frage: '¿De qué palabra se trata?', tipp: 'Toca el mapa o una de las respuestas.', richtig: '¡Correcto!', falsch: 'No era esa. La respuesta:', stand: (r, n) => `${r} de ${n} ${n === 1 ? 'acertada' : 'acertadas'}`, naechste: 'Siguiente pregunta', ansehen: 'Ver la palabra',
     touren: 'Recorridos temáticos', von: 'de',
-    themen: { alle: 'Todas', natur: 'Viento y luz', gefuehl: 'Grandes emociones', miteinander: 'En compañía', alltag: 'Vida cotidiana', wurzeln: 'Raíces' },
+    themen: { alle: 'Todas', reise: 'Vuelta al mundo', natur: 'Viento y luz', gefuehl: 'Grandes emociones', miteinander: 'En compañía', alltag: 'Vida cotidiana', wurzeln: 'Raíces' },
     netz: 'Conexiones', netzTitel: 'Todo está conectado', netzText: (n, m) => `${n} líneas unen las palabras de este mapa con sus parientes. ${m} de ellas enlazan dos palabras que están en el atlas. Toca una palabra para abrirla.`, verbunden: 'Conectadas en el mapa', brauchen: 'Cuántas palabras necesitan otros', quelle: 'Fuente', aussprache: 'Pronunciación:', heute: 'Palabra del día', suchen: 'Buscar por palabra, lengua o significado', gefunden: n => n === 0 ? 'Ningún resultado' : n === 1 ? '1 palabra' : `${n} palabras`, kopieren: 'Copiar enlace', kopiert: 'Copiado', wandern: 'Seguir el viaje', zurueck: 'Volver a', weiter: 'Siguiente',
     sprachen: { de: 'Alemán', en: 'Inglés', fr: 'Francés', es: 'Español' } },
 };
@@ -177,8 +179,17 @@ function uebersetze() {
 }
 uebersetze();
 
+// Weltreise: zehn zufällige Stationen von West nach Ost, aus jedem Zehntel der Wörter eine.
+let reise = [];
+function plane() {
+  const vonWest = WOERTER.map((_, i) => i).sort((a, b) => punkte[a][0] - punkte[b][0]), n = vonWest.length;
+  reise = Array.from({ length: 10 }, (_, z) => {
+    const ab = Math.floor(z * n / 10), bis = Math.floor((z + 1) * n / 10);
+    return vonWest[ab + Math.floor(Math.random() * (bis - ab))];
+  });
+}
 // Nummern der Wörter auf der aktuellen Tour.
-const tour = () => WOERTER.flatMap((w, i) => thema === 'alle' || w.thema === thema ? [i] : []);
+const tour = () => thema === 'reise' ? reise : WOERTER.flatMap((w, i) => thema === 'alle' || w.thema === thema ? [i] : []);
 // Suche ohne Rücksicht auf Akzente und Sonderzeichen, in allen Sprachen zugleich.
 const schlicht = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u02bb’'‑-]/g, '').replace(/ø/g, 'o').replace(/ð/g, 'd').replace(/ß/g, 'ss');
 const suchtexte = WOERTER.map(w => {
@@ -318,8 +329,9 @@ const tageswort = Math.round(Date.UTC(heute.getFullYear(), heute.getMonth(), heu
 
 // Nummern der Nachbarn, die selbst im Atlas stehen, sonst -1.
 const eigeneNachbarn = i => WOERTER[i].nachbarn.map(a => WOERTER.findIndex((v, j) => j !== i && v.wort.toLowerCase() === a[0].toLowerCase()));
+const kurve = (p, q) => `M${p}Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - Math.hypot(p[0] - q[0], p[1] - q[1]) * .25} ${q}`;
 function bogen(p, q) {
-  const d = `M${p}Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - Math.hypot(p[0] - q[0], p[1] - q[1]) * .25} ${q}`;
+  const d = kurve(p, q);
   return `<path class="bogen grund" d="${d}"/><path class="bogen" d="${d}"/>`;
 }
 const verbundene = WOERTER.flatMap((w, i) => w.nachbarn.length || WOERTER.some((_, j) => eigeneNachbarn(j).includes(i)) ? [i] : []);
@@ -371,7 +383,8 @@ function zeige(i, reise) {
   const eigene = eigeneNachbarn(i);
   const namen = w.nachbarn.map((a, j) => eigene[j] < 0 ? a[0] : fassung(WOERTER[eigene[j]]).wort);
   [...$('pins').children].forEach((el, j) => el.classList.toggle('doppelt', eigene.includes(j)));
-  $('boegen').innerHTML = n.map(q => bogen(p, q)).join('');
+  const route = thema === 'reise' ? dabei.slice(1).map((j, s) => kurve(punkte[dabei[s]], punkte[j])).map(d => `<path class="bogen grund" d="${d}"/><path class="route" d="${d}"/>`).join('') : '';
+  $('boegen').innerHTML = route + n.map(q => bogen(p, q)).join('');
   $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(namen[j])}</text></g>`).join('');
   const davor = fassung(WOERTER[dabei.at(platz - 1)]), danach = fassung(WOERTER[dabei[(platz + 1) % dabei.length]]);
   $('blatt').innerHTML = `
@@ -435,8 +448,9 @@ $('themen').addEventListener('click', e => {
     return;
   }
   thema = b.dataset.thema;
+  if (thema === 'reise') plane();
   const dabei = tour();
-  zeige(dabei.includes(aktiv) ? aktiv : dabei[0], false);
+  zeige(thema !== 'reise' && dabei.includes(aktiv) ? aktiv : dabei[0], false);
   fliege(welt());
 });
 addEventListener('keydown', e => {
