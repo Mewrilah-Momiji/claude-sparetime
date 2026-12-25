@@ -1,20 +1,25 @@
-// Erzeugt für jedes Wort eine kleine Seite zum Teilen (wort/de/…, wort/en/…) und ein Vorschaubild (wort/bild/…).
+// Erzeugt für jedes Wort eine kleine Seite zum Teilen (wort/de/…, wort/en/…, wort/es/…) und ein Vorschaubild (wort/bild/…).
 // Aufruf: node werkzeug/teilen.js            alle Seiten, dazu Bilder, die noch fehlen
 //         node werkzeug/teilen.js komorebi   zusätzlich das Bild dieses Wortes neu
 // Nur die Bilder brauchen Playwright mit Chromium.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const WURZEL = path.join(__dirname, '..'), ADRESSE = 'https://mewrilah-momiji.github.io/claude-sparetime/';
 const lies = (datei, name) => vm.runInNewContext(`${fs.readFileSync(path.join(WURZEL, 'atlas', datei), 'utf8')}\n${name};`);
-const WOERTER = lies('woerter.js', 'WOERTER'), ENGLISCH = lies('englisch.js', 'ENGLISCH');
+const WOERTER = lies('woerter.js', 'WOERTER'), FASSUNGEN = { en: lies('englisch.js', 'ENGLISCH'), es: lies('spanisch.js', 'SPANISCH') };
+const NAMEN = { de: 'Wörter-Atlas', en: 'Atlas of Words', es: 'Atlas de palabras' };
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-// Ein eigenes englisches Bild gibt es nur, wenn das Wort dort anders geschrieben wird.
-const bild = (w, sprache) => sprache === 'en' && ENGLISCH[w.id]?.wort ? `${w.id}-en.jpg` : `${w.id}.jpg`;
+// Ein eigenes Bild gibt es nur, wenn das Wort anders geschrieben wird als im Deutschen, und bei gleicher Schreibung nur eines.
+function bild(w, sprache) {
+  const wort = FASSUNGEN[sprache]?.[w.id]?.wort;
+  if (!wort) return `${w.id}.jpg`;
+  return `${w.id}-${FASSUNGEN.en[w.id]?.wort === wort ? 'en' : sprache}.jpg`;
+}
 
 function seite(w, sprache) {
-  const e = sprache === 'en' ? { ...w, ...ENGLISCH[w.id] } : w;
-  const name = sprache === 'en' ? 'Atlas of Words' : 'Wörter-Atlas';
+  const e = { ...w, ...FASSUNGEN[sprache]?.[w.id] };
+  const name = NAMEN[sprache];
   const datei = `wort/bild/${bild(w, sprache)}`;
-  const titel = esc(`${e.wort}: ${e.sinn}`), text = esc(`${e.sprache}. ${e.text}`), ziel = `../../atlas/#${w.id}`;
+  const titel = esc(`${e.wort}: ${e.sinn}`), text = esc(`${e.sprache}. ${e.text}`), ziel = `../../atlas/?sprache=${sprache}#${w.id}`;
   return `<!DOCTYPE html>
 <html lang="${sprache}">
 <head>
@@ -42,7 +47,7 @@ function seite(w, sprache) {
 async function male(auftraege) {
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
-  for (const sprache of ['de', 'en']) {
+  for (const sprache of Object.keys(NAMEN)) {
     const offen = auftraege.filter(a => a.sprache === sprache);
     if (!offen.length) continue;
     const p = await browser.newPage({ viewport: { width: 1200, height: 630 }, locale: sprache, colorScheme: 'light', reducedMotion: 'reduce' });
@@ -60,7 +65,7 @@ async function male(auftraege) {
         const platz = 1104 - (schrift ? document.getElementById('urschrift').offsetWidth + 32 : 0);
         if (h.scrollWidth > platz) h.style.fontSize = `${Math.floor(104 * platz / h.scrollWidth)}px`;
         setTimeout(fertig, 120);
-      }), { id: w.id, wort: (sprache === 'en' && ENGLISCH[w.id]?.wort) || w.wort, schrift: w.schrift });
+      }), { id: w.id, wort: FASSUNGEN[sprache]?.[w.id]?.wort || w.wort, schrift: w.schrift });
       await p.screenshot({ path: datei, type: 'jpeg', quality: 72 });
     }
     await p.close();
@@ -68,16 +73,16 @@ async function male(auftraege) {
   await browser.close();
 }
 
-module.exports = { WOERTER, seite };
+module.exports = { WOERTER, NAMEN, seite };
 if (require.main === module) (async () => {
-  for (const o of ['de', 'en', 'bild']) fs.mkdirSync(path.join(WURZEL, 'wort', o), { recursive: true });
+  for (const o of [...Object.keys(NAMEN), 'bild']) fs.mkdirSync(path.join(WURZEL, 'wort', o), { recursive: true });
   const neu = process.argv.slice(2), auftraege = [];
-  for (const w of WOERTER) for (const sprache of ['de', 'en']) {
-    if (sprache === 'en' && !ENGLISCH[w.id]?.wort) continue;
+  for (const w of WOERTER) for (const sprache of Object.keys(NAMEN)) {
     const datei = path.join(WURZEL, 'wort/bild', bild(w, sprache));
+    if (auftraege.some(a => a.datei === datei)) continue;
     if (neu.includes(w.id) || !fs.existsSync(datei)) auftraege.push({ w, sprache, datei });
   }
   if (auftraege.length) await male(auftraege);
-  for (const w of WOERTER) for (const sprache of ['de', 'en']) fs.writeFileSync(path.join(WURZEL, 'wort', sprache, `${w.id}.html`), seite(w, sprache));
-  console.log(`${WOERTER.length * 2} Seiten geschrieben, ${auftraege.length} Bilder gemalt.`);
+  for (const w of WOERTER) for (const sprache of Object.keys(NAMEN)) fs.writeFileSync(path.join(WURZEL, 'wort', sprache, `${w.id}.html`), seite(w, sprache));
+  console.log(`${WOERTER.length * Object.keys(NAMEN).length} Seiten geschrieben, ${auftraege.length} Bilder gemalt.`);
 })();

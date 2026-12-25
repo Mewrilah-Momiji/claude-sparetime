@@ -6,7 +6,7 @@ Did you grow up with a language that is missing here, or poorly explained? Then 
 
 ## Suggesting a word
 
-Without code: open an issue with the word, its language, its meaning and a source. English or German is fine.
+Without code: open an issue with the word, its language, its meaning and a source. English, German or Spanish is fine.
 
 With code:
 
@@ -14,7 +14,7 @@ With code:
 2. Check it with `node werkzeug/pruefe.js` (you can ignore the note about share pages, they are generated after merging) and look at `atlas/index.html` in a browser.
 3. Open a pull request, ideally with one word per pull request.
 
-Entries exist in German (`atlas/woerter.js`) and English (`atlas/englisch.js`). If you only write one of the two, fill in the fields in that language and say so in the pull request. We will translate the rest.
+Entries exist in German (`atlas/woerter.js`), English (`atlas/englisch.js`) and Spanish (`atlas/spanisch.js`). If you only write one of the three, fill in the fields in that language and say so in the pull request. We will translate the rest.
 
 ## Fields of an entry
 

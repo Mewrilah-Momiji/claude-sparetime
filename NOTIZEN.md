@@ -2,7 +2,7 @@
 
 ## Stand 25.12.2026
 
-81 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Ansicht „Verbindungen“ mit allen Linien zugleich, Zwei-Finger-Zoom, „Link kopieren“, Lautschrift (Feld `aussprache`, nur wenn die Quelle sie nennt), Wort des Tages (ohne Wort in der Adresse), Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch und Englisch mit Umschalter (neue Wörter in `woerter.js` und `englisch.js` eintragen).
+81 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Rätsel mit vier Antworten, Ansicht „Verbindungen“ mit allen Linien zugleich, Zwei-Finger-Zoom, „Link kopieren“, Lautschrift (Feld `aussprache`, nur wenn die Quelle sie nennt), Wort des Tages (ohne Wort in der Adresse), Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch, Englisch und Spanisch mit Auswahl (neue Wörter in `woerter.js`, `englisch.js` und `spanisch.js` eintragen; weicht die Umschrift ab, im Spanischen dieselbe wie im Englischen).
 
 ## Regeln, die sich bewährt haben
 

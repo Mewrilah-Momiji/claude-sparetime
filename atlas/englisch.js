@@ -160,7 +160,7 @@ const ENGLISCH = {
     teile: ['English “one”', 'English “talk”: language'],
     text: 'Papua New Guinea has more than 800 languages. Anyone who speaks the same one is practically family. The word also means the close friend to whom you are loyal in everything.' },
   teranga: { sprache: 'Wolof', sinn: 'A hospitality in which the stranger is entitled to a share.',
-    teile: ['a portion, part of a whole'],
+    teile: ['root: a portion, part of a whole'],
     text: 'More than a friendly welcome: at its root is the share that rightfully belongs to someone. So the guest isn’t being given a present. They receive what they are due, and the assurance that they are safe.' },
   hygge: { sprache: 'Danish', sinn: 'Getting warm, calm and cosy together.',
     teile: ['Old Norse: to think'],
