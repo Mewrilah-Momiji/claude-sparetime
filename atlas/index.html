@@ -34,7 +34,7 @@ a{color:inherit}
 .themen button{flex:none;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .themen button[aria-pressed=true]{background:var(--gelb);color:var(--tief);box-shadow:none}
 .feld{position:relative;flex:1;overflow:hidden}
-svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#karte{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 svg.zieht{cursor:grabbing}
 .kopf{padding:24px 28px 18px;display:flex;justify-content:space-between;align-items:start;gap:16px}
 h1{font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
@@ -59,6 +59,7 @@ button:hover,.nav a:hover{background:var(--gelb);color:var(--tief)}
 .blatt h2{font-size:clamp(30px,3vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
 .schrift{font-size:24px;font-weight:500}
 .laut{position:relative;font-family:"Noto Sans","Segoe UI",system-ui,sans-serif}
+.ton{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:10px}.ton:empty{display:none}.ton button{gap:8px}.ton svg{width:16px;height:16px;fill:currentColor}.ton button.spielt{background:var(--gelb);color:var(--tief)}
 .sinn{font-size:21px;line-height:1.35;font-weight:700;margin-top:10px;text-wrap:pretty}
 .gross{font-size:clamp(26px,2.4vw,32px);line-height:1.2}
 .antworten{display:grid;gap:8px}
@@ -116,6 +117,7 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 <script src="woerter.js"></script>
 <script src="englisch.js"></script>
 <script src="spanisch.js"></script>
+<script src="toene.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -126,19 +128,19 @@ const TEXTE = {
     alle: 'Alle Wörter im Atlas', hinweis: $('hinweis').textContent, umschalter: 'Sprache', raetsel: 'Rätsel', frage: 'Welches Wort ist gemeint?', tipp: 'Tippe auf die Karte oder auf eine Antwort.', richtig: 'Richtig!', falsch: 'Leider nein. Gesucht war:', stand: (r, n) => `${r} von ${n} richtig`, naechste: 'Nächste Frage', ansehen: 'Wort ansehen',
     touren: 'Thementouren', von: 'von',
     themen: { alle: 'Alle Wörter', reise: 'Weltreise', natur: 'Wind und Licht', gefuehl: 'Große Gefühle', miteinander: 'Miteinander', alltag: 'Alltag', wurzeln: 'Wurzeln' },
-    netz: 'Verbindungen', netzTitel: 'Alles hängt zusammen', netzText: (n, m) => `${n} Linien laufen zwischen den Wörtern dieser Karte und ihren Verwandten. ${m} davon verbinden zwei Wörter, die beide im Atlas stehen. Tippe auf ein Wort, um es zu öffnen.`, verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', aussprache: 'Aussprache:', heute: 'Wort des Tages', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
+    netz: 'Verbindungen', netzTitel: 'Alles hängt zusammen', netzText: (n, m) => `${n} Linien laufen zwischen den Wörtern dieser Karte und ihren Verwandten. ${m} davon verbinden zwei Wörter, die beide im Atlas stehen. Tippe auf ein Wort, um es zu öffnen.`, verbunden: 'Auf der Karte verbunden', brauchen: 'So viele Wörter brauchen andere', quelle: 'Quelle', hoeren: 'Anhören', aufnahme: 'Aufnahme', computer: 'Computerstimme', aussprache: 'Aussprache:', heute: 'Wort des Tages', suchen: 'Wort, Sprache oder Bedeutung suchen', gefunden: n => n === 0 ? 'Nichts gefunden' : n === 1 ? '1 Wort' : `${n} Wörter`, kopieren: 'Link kopieren', kopiert: 'Kopiert', wandern: 'Weiterwandern', zurueck: 'Zurück zu', weiter: 'Weiter',
     sprachen: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch' } },
   en: { titel: 'One word here, a whole sentence elsewhere', name: 'Atlas of Words', rahmen: 'World map of words', rein: 'Zoom in', raus: 'Zoom out', welt: 'Whole map',
     alle: 'Every word in the atlas', hinweis: '“Untranslatable” is rarely quite true: every language can say everything, some just need longer. Meanings and origins were checked against the linked sources. The paraphrases were written by Claude, and the dots mark a language only roughly.', umschalter: 'Language', raetsel: 'Quiz', frage: 'Which word is it?', tipp: 'Tap the map or one of the answers.', richtig: 'Correct!', falsch: 'Not quite. It was:', stand: (r, n) => `${r} of ${n} correct`, naechste: 'Next question', ansehen: 'See the word',
     touren: 'Themed tours', von: 'of',
     themen: { alle: 'All words', reise: 'Round the world', natur: 'Wind and light', gefuehl: 'Big feelings', miteinander: 'Together', alltag: 'Everyday life', wurzeln: 'Roots' },
-    netz: 'Connections', netzTitel: 'Everything is connected', netzText: (n, m) => `${n} lines run between the words on this map and their relatives. ${m} of them join two words that are both in the atlas. Tap a word to open it.`, verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', aussprache: 'Pronunciation:', heute: 'Word of the day', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
+    netz: 'Connections', netzTitel: 'Everything is connected', netzText: (n, m) => `${n} lines run between the words on this map and their relatives. ${m} of them join two words that are both in the atlas. Tap a word to open it.`, verbunden: 'Connected on the map', brauchen: 'How many words others need', quelle: 'Source', hoeren: 'Listen', aufnahme: 'Recording', computer: 'Computer voice', aussprache: 'Pronunciation:', heute: 'Word of the day', suchen: 'Search by word, language or meaning', gefunden: n => n === 0 ? 'Nothing found' : n === 1 ? '1 word' : `${n} words`, kopieren: 'Copy link', kopiert: 'Copied', wandern: 'Keep wandering', zurueck: 'Back to', weiter: 'Next',
     sprachen: { de: 'German', en: 'English', fr: 'French', es: 'Spanish' } },
   es: { titel: 'Una palabra aquí, una frase entera allá', name: 'Atlas de palabras', rahmen: 'Mapamundi de las palabras', rein: 'Acercar', raus: 'Alejar', welt: 'Mapa entero',
     alle: 'Todas las palabras del atlas', hinweis: '«Intraducible» rara vez es del todo cierto: cualquier lengua puede decirlo todo, solo que algunas necesitan más tiempo. Los significados y orígenes se han comprobado en las fuentes enlazadas. Las paráfrasis las ha escrito Claude, y los puntos sitúan cada lengua solo de forma aproximada.', umschalter: 'Idioma', raetsel: 'Adivina', frage: '¿De qué palabra se trata?', tipp: 'Toca el mapa o una de las respuestas.', richtig: '¡Correcto!', falsch: 'No era esa. La respuesta:', stand: (r, n) => `${r} de ${n} ${n === 1 ? 'acertada' : 'acertadas'}`, naechste: 'Siguiente pregunta', ansehen: 'Ver la palabra',
     touren: 'Recorridos temáticos', von: 'de',
     themen: { alle: 'Todas', reise: 'Vuelta al mundo', natur: 'Viento y luz', gefuehl: 'Grandes emociones', miteinander: 'En compañía', alltag: 'Vida cotidiana', wurzeln: 'Raíces' },
-    netz: 'Conexiones', netzTitel: 'Todo está conectado', netzText: (n, m) => `${n} líneas unen las palabras de este mapa con sus parientes. ${m} de ellas enlazan dos palabras que están en el atlas. Toca una palabra para abrirla.`, verbunden: 'Conectadas en el mapa', brauchen: 'Cuántas palabras necesitan otros', quelle: 'Fuente', aussprache: 'Pronunciación:', heute: 'Palabra del día', suchen: 'Buscar por palabra, lengua o significado', gefunden: n => n === 0 ? 'Ningún resultado' : n === 1 ? '1 palabra' : `${n} palabras`, kopieren: 'Copiar enlace', kopiert: 'Copiado', wandern: 'Seguir el viaje', zurueck: 'Volver a', weiter: 'Siguiente',
+    netz: 'Conexiones', netzTitel: 'Todo está conectado', netzText: (n, m) => `${n} líneas unen las palabras de este mapa con sus parientes. ${m} de ellas enlazan dos palabras que están en el atlas. Toca una palabra para abrirla.`, verbunden: 'Conectadas en el mapa', brauchen: 'Cuántas palabras necesitan otros', quelle: 'Fuente', hoeren: 'Escuchar', aufnahme: 'Grabación', computer: 'Voz sintética', aussprache: 'Pronunciación:', heute: 'Palabra del día', suchen: 'Buscar por palabra, lengua o significado', gefunden: n => n === 0 ? 'Ningún resultado' : n === 1 ? '1 palabra' : `${n} palabras`, kopieren: 'Copiar enlace', kopiert: 'Copiado', wandern: 'Seguir el viaje', zurueck: 'Volver a', weiter: 'Siguiente',
     sprachen: { de: 'Alemán', en: 'Inglés', fr: 'Francés', es: 'Español' } },
 };
 let sprache = TEXTE[navigator.language.slice(0, 2).toLowerCase()] ? navigator.language.slice(0, 2).toLowerCase() : 'en';
@@ -283,6 +285,7 @@ const welt = () => svg.clientWidth > 600 ? { x: 500, y: 235, b: 1040 } : { x: 52
 
 // Rätsel: vier Wörter auf der Karte, eine Bedeutung im Blatt.
 function neueFrage() {
+  still();
   const vorher = frage?.richtig, topf = WOERTER.map((_, i) => i).filter(i => i !== vorher), auswahl = [];
   // Antworten liegen auf der Karte so weit auseinander, dass jede auch auf dem Handy zu treffen ist.
   const frei = i => auswahl.every(j => Math.hypot(punkte[i][0] - punkte[j][0], punkte[i][1] - punkte[j][1]) > 60);
@@ -327,6 +330,48 @@ function antworte(i) {
 const heute = new Date();
 const tageswort = Math.round(Date.UTC(heute.getFullYear(), heute.getMonth(), heute.getDate()) / 864e5) % WOERTER.length;
 
+// Zum Anhören: am liebsten die Aufnahme eines Menschen, sonst eine Computerstimme, falls das Gerät eine für diese Sprache hat.
+// Eine fremde Stimme springt nie ein: Ohne passende Sprache gibt es keinen Knopf.
+const STIMMEN = { he: ['he', 'iw'], id: ['id', 'in'], nb: ['nb', 'no'], sh: ['sr', 'hr', 'bs'], tl: ['fil', 'tl'], arz: ['ar-eg'] };
+let ton = null;
+function stimme(code) {
+  const da = window.speechSynthesis?.getVoices() ?? [], glatt = v => v.lang.toLowerCase().replace('_', '-');
+  const c = code.toLowerCase(), [kurz] = c.split('-');
+  for (const p of [c, ...(STIMMEN[kurz] || [kurz])]) {
+    const v = da.find(v => glatt(v) === p) || da.find(v => glatt(v).startsWith(p + '-'));
+    if (v) return v;
+  }
+}
+function still() {
+  ton?.pause();
+  ton = null;
+  window.speechSynthesis?.cancel();
+}
+function zeigeTon() {
+  const kasten = $('ton');
+  if (!kasten) return;
+  const w = WOERTER[aktiv], t = TEXTE[sprache], a = TOENE[w.id];
+  if (!a && !stimme(w.code)) { kasten.innerHTML = ''; return; }
+  kasten.innerHTML = `<button data-ton><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>${t.hoeren}</button><span class="klein">${a ? `${t.aufnahme}: <a href="${esc(encodeURI(a.seite))}">${esc(a.wer)}</a>, ${a.lizenz[1] ? `<a href="${esc(a.lizenz[1])}">${esc(a.lizenz[0])}</a>` : esc(a.lizenz[0])}` : t.computer}</span>`;
+}
+function spiele() {
+  const w = WOERTER[aktiv], a = TOENE[w.id], knopf = $('ton').querySelector('button');
+  const an = () => knopf.classList.add('spielt'), aus = () => knopf.classList.remove('spielt');
+  still();
+  if (a) {
+    ton = new Audio(`ton/${w.id}.mp3`);
+    ton.onplaying = an; ton.onpause = ton.onended = ton.onerror = aus;
+    ton.play().catch(aus);
+    return;
+  }
+  const satz = new SpeechSynthesisUtterance(w.schrift || w.wort), v = stimme(w.code);
+  satz.voice = v; satz.lang = v.lang; satz.rate = .85;
+  satz.onstart = an; satz.onend = satz.onerror = aus;
+  speechSynthesis.speak(satz);
+}
+window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (!TOENE[WOERTER[aktiv].id]) zeigeTon(); });
+$('blatt').addEventListener('click', e => { if (e.target.closest('[data-ton]')) spiele(); });
+
 // Nummern der Nachbarn, die selbst im Atlas stehen, sonst -1.
 const eigeneNachbarn = i => WOERTER[i].nachbarn.map(a => WOERTER.findIndex((v, j) => j !== i && v.wort.toLowerCase() === a[0].toLowerCase()));
 const kurve = (p, q) => `M${p}Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - Math.hypot(p[0] - q[0], p[1] - q[1]) * .25} ${q}`;
@@ -339,6 +384,7 @@ const verbundene = WOERTER.flatMap((w, i) => w.nachbarn.length || WOERTER.some((
 function zeigeNetz() {
   const t = TEXTE[sprache], linien = new Map(), fremde = new Map();
   let innen = 0;
+  still();
   frage = null;
   netz = true;
   thema = 'alle';
@@ -371,6 +417,7 @@ function zeigeNetz() {
 function zeige(i, reise) {
   // Vor dem Neuzeichnen merken, wo der Fokus war, damit er nicht verloren geht.
   const vorher = document.activeElement, imBlatt = reise && !!vorher?.closest('#blatt, #liste'), aufKarte = reise && !!vorher?.closest('#pins');
+  if (aktiv !== i) still();
   frage = null;
   netz = false;
   if (!tour().includes(i)) thema = 'alle';
@@ -388,13 +435,14 @@ function zeige(i, reise) {
   $('nachbarn').innerHTML = n.map((q, j) => `<g class="nachbar"><g transform="translate(${q})"><circle/></g><text>${esc(namen[j])}</text></g>`).join('');
   const davor = fassung(WOERTER[dabei.at(platz - 1)]), danach = fassung(WOERTER[dabei[(platz + 1) % dabei.length]]);
   $('blatt').innerHTML = `
-    <div><p>${i === tageswort && !location.hash ? `<b>${t.heute}</b> · ` : ''}${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}" tabindex="-1">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}${w.aussprache ? `<p class="laut"><span class="stumm">${t.aussprache} </span><span lang="und-fonipa">${esc(w.aussprache)}</span></p>` : ''}<p class="sinn">${esc(w.sinn)}</p></div>
+    <div><p>${i === tageswort && !location.hash ? `<b>${t.heute}</b> · ` : ''}${esc(w.sprache)}${thema === 'alle' ? '' : ` · ${t.themen[thema]}, ${platz + 1} ${t.von} ${dabei.length}`}</p><h2 lang="${w.code}" tabindex="-1">${esc(w.wort)}</h2>${w.schrift ? `<p class="schrift" lang="${w.code}">${esc(w.schrift)}</p>` : ''}${w.aussprache ? `<p class="laut"><span class="stumm">${t.aussprache} </span><span lang="und-fonipa">${esc(w.aussprache)}</span></p>` : ''}<div class="ton" id="ton"></div><p class="sinn">${esc(w.sinn)}</p></div>
     <dl class="teile">${w.teile.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     <p${w.zweifel ? ' class="zweifel"' : ''}>${esc(w.text)}</p>
     ${n.length ? `<div class="nachbarn"><h3>${t.verbunden}</h3><ul>${w.nachbarn.map((a, j) => `<li><b>${eigene[j] < 0 ? esc(namen[j]) : `<a href="#${WOERTER[eigene[j]].id}">${esc(namen[j])}</a>`}</b>, ${esc(mitten(a[1]))} (${esc(a[4])})</li>`).join('')}</ul></div>` : ''}
     <div><h3>${t.brauchen}</h3><ul>${Object.entries(w.saetze).map(([c, s]) => `<li class="satz"><b>${s.split(/\s+/).length}</b><div><span>${t.sprachen[c]}</span><span lang="${c}">${esc(s)}</span></div></li>`).join('')}</ul></div>
     <div class="fuss"><p class="klein">${t.quelle}: <a href="${esc(encodeURI(w.quelle[1]))}">${esc(w.quelle[0])}</a></p><button data-link="${w.id}">${t.kopieren}</button></div>
     <nav class="nav" aria-label="${t.wandern}"><a href="#${davor.id}" aria-label="${t.zurueck} ${esc(davor.wort)}">←</a><a href="#${danach.id}">${t.weiter}: ${esc(danach.wort)}</a></nav>`;
+  zeigeTon();
   $('blatt').scrollTop = 0;
   if (imBlatt) $('blatt').querySelector('h2').focus({ preventScroll: true });
   else if (reise) $('ansage').textContent = `${w.wort}, ${w.sprache}. ${w.sinn}`;
