@@ -135,7 +135,7 @@ const SPANISCH = {
   firgun: { sprache: 'Hebreo', sinn: 'Alegrarse de corazón de que a otra persona le vaya bien.',
     teile: ['yidis: no envidiar, conceder'],
     text: 'Lo contrario de la «Schadenfreude», la alegría por el mal ajeno. Es una pena que, de todas las palabras alemanas, fuera esa la que dio la vuelta al mundo, porque «vergönnen», alegrarse del bien de otro, es pariente de firgun y mucho más amable.',
-    nachbarn: [['Alemán', 'emparentado']] },
+    nachbarn: [['Alemán', 'emparentado'], ['Alemán', 'lo contrario']] },
   inat: { sprache: 'Serbocroata', sinn: 'Hacer algo justo por llevar la contraria, aunque uno salga perdiendo.',
     teile: ['turco otomano, del árabe'],
     text: 'Terquedad con orgullo. El diccionario dice con sobriedad «despecho, obstinación». La palabra viajó del árabe a los Balcanes pasando por el turco otomano, y allí se quedó. Seguramente por principios.',
