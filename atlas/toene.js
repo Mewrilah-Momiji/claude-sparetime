@@ -33,4 +33,12 @@ const TOENE = {
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/LL-Q1321_%28spa%29-Emanuelps27-madrugar.wav/LL-Q1321_%28spa%29-Emanuelps27-madrugar.wav.mp3' },
   flaner: { wer: 'WikiLucas00', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-flâner.wav',
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/LL-Q150_%28fra%29-WikiLucas00-fl%C3%A2ner.wav/LL-Q150_%28fra%29-WikiLucas00-fl%C3%A2ner.wav.mp3' },
+  adda: { wer: 'Titodutta', lizenz: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q9610_(ben)-Titodutta-আড্ডা.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ca/LL-Q9610_%28ben%29-Titodutta-%E0%A6%86%E0%A6%A1%E0%A7%8D%E0%A6%A1%E0%A6%BE.wav/LL-Q9610_%28ben%29-Titodutta-%E0%A6%86%E0%A6%A1%E0%A7%8D%E0%A6%A1%E0%A6%BE.wav.mp3' },
+  fihavanana: { wer: 'Mic Jao', lizenz: ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q7930_(mlg)-Mic_Jao-fihavanana.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/LL-Q7930_%28mlg%29-Mic_Jao-fihavanana.wav/LL-Q7930_%28mlg%29-Mic_Jao-fihavanana.wav.mp3' },
+  mudik: { wer: 'Alfiyah Rizzy Afdiquni', lizenz: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q9240_(ind)-Alfiyah_Rizzy_Afdiquni-mudik.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/LL-Q9240_%28ind%29-Alfiyah_Rizzy_Afdiquni-mudik.wav/LL-Q9240_%28ind%29-Alfiyah_Rizzy_Afdiquni-mudik.wav.mp3' },
+  renao: { wer: 'CanonNi', lizenz: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-热闹.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/LL-Q9192_%28cmn%29-CanonNi-%E7%83%AD%E9%97%B9.wav/LL-Q9192_%28cmn%29-CanonNi-%E7%83%AD%E9%97%B9.wav.mp3' },
 };
