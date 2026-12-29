@@ -101,7 +101,7 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
   <section class="karte" id="rahmen" aria-label="Weltkarte der Wörter">
     <div class="kopf"><h1 id="titel">Ein Wort hier, ein ganzer Satz anderswo</h1><select id="umschalter" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></div>
     <div class="themen" id="themen" role="group" aria-label="Thementouren"></div>
-    <div class="feld"><svg id="karte"><path class="land" id="land"/><g id="boegen"></g><g id="nachbarn"></g><g id="pins"></g></svg>
+    <div class="feld"><svg id="karte"><path class="land" id="land"/><use href="#land" id="drueben" display="none"/><g id="boegen"></g><g id="nachbarn"></g><g id="pins"></g></svg>
     <div class="zoom"><button id="rein" aria-label="Näher heran">+</button><button id="raus" aria-label="Weiter weg">−</button><button id="welt">Ganze Karte</button></div></div>
   </section>
   <article class="blatt" id="blatt"></article>
@@ -218,6 +218,7 @@ function siebe() {
 $('suche').addEventListener('input', siebe);
 function zeigeTour() {
   const t = TEXTE[sprache], dabei = tour();
+  $('drueben').setAttribute('display', 'none');
   svg.classList.toggle('blind', !!frage?.art && frage.antwort === null);
   for (const b of $('themen').children) b.setAttribute('aria-pressed', frage ? b.dataset.raetsel === frage.art : netz ? 'netz' in b.dataset : b.dataset.thema === thema);
   [...$('pins').children].forEach((el, i) => {
@@ -262,7 +263,7 @@ function zeichne() {
   const B = svg.clientWidth, H = svg.clientHeight;
   if (!B) return;
   sicht.b = Math.min(1100, Math.max(60, sicht.b));
-  sicht.x = Math.min(980, Math.max(20, sicht.x)); sicht.y = Math.min(500, Math.max(10, sicht.y));
+  sicht.x = Math.min(1040, Math.max(-40, sicht.x)); sicht.y = Math.min(500, Math.max(10, sicht.y));
   const k = sicht.b / B;
   svg.setAttribute('viewBox', `${sicht.x - sicht.b / 2} ${sicht.y - H * k / 2} ${sicht.b} ${H * k}`);
   // Je weiter die Ansicht, desto kleiner die Punkte, sonst verdecken sie sich auf dem Handy.
@@ -399,8 +400,10 @@ $('blatt').addEventListener('click', e => { if (e.target.closest('[data-ton]')) 
 // Nummern der Nachbarn, die selbst im Atlas stehen, sonst -1.
 const eigeneNachbarn = i => WOERTER[i].nachbarn.map(a => WOERTER.findIndex((v, j) => j !== i && v.wort.toLowerCase() === a[0].toLowerCase()));
 const kurve = (p, q) => `M${p}Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 - Math.hypot(p[0] - q[0], p[1] - q[1]) * .25} ${q}`;
+// Liegt q auf der anderen Seite des Pazifiks, ist der Weg über den Kartenrand kürzer: Dann rückt q um eine Kartenbreite.
+const drueber = (p, q) => Math.abs(p[0] - q[0]) > 600 ? [q[0] + (q[0] < p[0] ? 1000 : -1000), q[1]] : q;
 function bogen(p, q) {
-  const d = kurve(p, q);
+  const r = drueber(p, q), d = kurve(p, r) + (r === q ? '' : kurve([p[0] + q[0] - r[0], p[1]], q));
   return `<path class="bogen grund" d="${d}"/><path class="bogen" d="${d}"/>`;
 }
 const verbundene = WOERTER.flatMap((w, i) => w.nachbarn.length || WOERTER.some((_, j) => eigeneNachbarn(j).includes(i)) ? [i] : []);
@@ -448,7 +451,10 @@ function zeige(i, reise) {
   aktiv = i;
   zeigeTour();
   const dabei = tour(), platz = dabei.indexOf(i);
-  const w = fassung(WOERTER[i]), t = TEXTE[sprache], p = punkte[i], n = w.nachbarn.map(a => xy([a[2], a[3]]));
+  const w = fassung(WOERTER[i]), t = TEXTE[sprache], p = punkte[i], n = w.nachbarn.map(a => drueber(p, xy([a[2], a[3]])));
+  // Das Land jenseits des Rands noch einmal zeigen, wenn ein Nachbar dort liegt.
+  const rand = n.find(q => q[0] < 0 || q[0] > 1000);
+  if (rand) { $('drueben').removeAttribute('display'); $('drueben').setAttribute('x', rand[0] < 0 ? -1000 : 1000); }
   [...$('pins').children].forEach((el, j) => el.classList.toggle('aktiv', j === i));
   // Nachbarn mit eigenem Eintrag verlinken und ihren Punkt nicht doppelt zeigen.
   const eigene = eigeneNachbarn(i);
