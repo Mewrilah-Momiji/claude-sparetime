@@ -41,4 +41,12 @@ const TOENE = {
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/LL-Q9240_%28ind%29-Alfiyah_Rizzy_Afdiquni-mudik.wav/LL-Q9240_%28ind%29-Alfiyah_Rizzy_Afdiquni-mudik.wav.mp3' },
   renao: { wer: 'CanonNi', lizenz: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-热闹.wav',
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/LL-Q9192_%28cmn%29-CanonNi-%E7%83%AD%E9%97%B9.wav/LL-Q9192_%28cmn%29-CanonNi-%E7%83%AD%E9%97%B9.wav.mp3' },
+  konbit: { wer: 'Dade70', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q33491_(hat)-Dade70-konbit.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/LL-Q33491_%28hat%29-Dade70-konbit.wav/LL-Q33491_%28hat%29-Dade70-konbit.wav.mp3' },
+  harambee: { wer: 'Waithera Were', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Sw-ke-harambee.flac',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/Sw-ke-harambee.flac/Sw-ke-harambee.flac.mp3' },
+  sayang: { wer: 'Mechaenjoyed', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q9240_(ind)-Mechaenjoyed-sayang.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e2/LL-Q9240_%28ind%29-Mechaenjoyed-sayang.wav/LL-Q9240_%28ind%29-Mechaenjoyed-sayang.wav.mp3' },
+  kombinowac: { wer: 'Olaf', lizenz: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q809_(pol)-Olaf-kombinować.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/LL-Q809_%28pol%29-Olaf-kombinowa%C4%87.wav/LL-Q809_%28pol%29-Olaf-kombinowa%C4%87.wav.mp3' },
 };
