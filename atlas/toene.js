@@ -75,4 +75,8 @@ const TOENE = {
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/AinuKamuy.wav/AinuKamuy.wav.mp3' },
   kefi: { wer: 'Sarri.greek', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:EL-κέφι.ogg',
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4b/EL-%CE%BA%CE%AD%CF%86%CE%B9.ogg/EL-%CE%BA%CE%AD%CF%86%CE%B9.ogg.mp3' },
+  maher: { wer: 'Manjusha Gore', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q1571_(mar)-Manjusha_Gore-माहेर.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/LL-Q1571_%28mar%29-Manjusha_Gore-%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A5%87%E0%A4%B0.wav/LL-Q1571_%28mar%29-Manjusha_Gore-%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A5%87%E0%A4%B0.wav.mp3' },
+  krokodili: { wer: 'Lepticed7', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q143_(epo)-Lepticed7-krokodili.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/LL-Q143_%28epo%29-Lepticed7-krokodili.wav/LL-Q143_%28epo%29-Lepticed7-krokodili.wav.mp3' },
 };
