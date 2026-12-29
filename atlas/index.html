@@ -107,7 +107,7 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
   <article class="blatt" id="blatt"></article>
   <p class="stumm" id="ansage" role="status"></p>
 </main>
-<section class="unten"><div>
+<section class="unten" aria-labelledby="alle"><div>
   <h2 id="alle">Alle Wörter im Atlas</h2>
   <div class="suche"><label for="suche" id="suchen">Suchen</label><input type="search" id="suche" autocomplete="off"><span id="gefunden" role="status"></span></div>
   <ul class="liste" id="liste"></ul>
@@ -378,21 +378,25 @@ function zeigeTon() {
 function spiele() {
   const w = WOERTER[frage ? frage.richtig : aktiv], a = TOENE[w.id], knopf = $('ton').querySelector('button');
   const an = () => knopf.classList.add('spielt'), aus = () => knopf.classList.remove('spielt');
+  const sprich = v => {
+    const satz = new SpeechSynthesisUtterance(w.schrift || w.wort);
+    satz.voice = v; satz.lang = v.lang; satz.rate = .85;
+    satz.onstart = an; satz.onend = satz.onerror = aus;
+    speechSynthesis.speak(satz);
+  };
   still();
-  if (a) {
-    const klang = ton = new Audio(a.ton);
-    klang.onplaying = an; klang.onpause = klang.onended = aus;
-    klang.onerror = () => {
-      aus();
-      if (klang === ton) $('ton').querySelector('.klein').textContent = TEXTE[sprache].stumm;
-    };
-    klang.play().catch(aus);
-    return;
-  }
-  const satz = new SpeechSynthesisUtterance(w.schrift || w.wort), v = stimme(w.code);
-  satz.voice = v; satz.lang = v.lang; satz.rate = .85;
-  satz.onstart = an; satz.onend = satz.onerror = aus;
-  speechSynthesis.speak(satz);
+  if (!a) return sprich(stimme(w.code));
+  const klang = ton = new Audio(a.ton);
+  klang.onplaying = an; klang.onpause = klang.onended = aus;
+  klang.onerror = () => {
+    aus();
+    if (klang !== ton) return;
+    // Lädt die Aufnahme nicht, springt die Computerstimme ein, falls es eine gibt, und der Text sagt es dazu.
+    const v = stimme(w.code), t = TEXTE[sprache];
+    $('ansage').textContent = $('ton').querySelector('.klein').textContent = v ? `${t.stumm} ${t.computer}` : t.stumm;
+    if (v) sprich(v);
+  };
+  klang.play().catch(aus);
 }
 window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (!TOENE[WOERTER[aktiv].id]) zeigeTon(); });
 $('blatt').addEventListener('click', e => { if (e.target.closest('[data-ton]')) spiele(); });
