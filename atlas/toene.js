@@ -79,4 +79,10 @@ const TOENE = {
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/LL-Q1571_%28mar%29-Manjusha_Gore-%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A5%87%E0%A4%B0.wav/LL-Q1571_%28mar%29-Manjusha_Gore-%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A5%87%E0%A4%B0.wav.mp3' },
   krokodili: { wer: 'Lepticed7', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q143_(epo)-Lepticed7-krokodili.wav',
     ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/LL-Q143_%28epo%29-Lepticed7-krokodili.wav/LL-Q143_%28epo%29-Lepticed7-krokodili.wav.mp3' },
+  mtondogoo: { wer: 'Waithera Were', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:Sw-ke-mtondogoo.flac',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Sw-ke-mtondogoo.flac/Sw-ke-mtondogoo.flac.mp3' },
+  fortnight: { wer: 'Commander Keane', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:En-au-fortnight.ogg',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/En-au-fortnight.ogg/En-au-fortnight.ogg.mp3' },
+  kal: { wer: 'QueerEcofeminist', lizenz: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], seite: 'https://commons.wikimedia.org/wiki/File:LL-Q1568_(hin)-QueerEcofeminist-कल.wav',
+    ton: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/LL-Q1568_%28hin%29-QueerEcofeminist-%E0%A4%95%E0%A4%B2.wav/LL-Q1568_%28hin%29-QueerEcofeminist-%E0%A4%95%E0%A4%B2.wav.mp3' },
 };
