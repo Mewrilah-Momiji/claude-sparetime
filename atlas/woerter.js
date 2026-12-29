@@ -759,7 +759,7 @@ const WOERTER = [
   { id: 'bula', thema: 'miteinander', wort: 'Bula', sprache: 'Fidschi', aussprache: '/ᵐbu.la/', code: 'fj', ort: [-17.8, 178],
     sinn: 'Hallo und Prost, und eigentlich: leben.',
     teile: [['*wada', 'uralte Form: da sein, existieren']],
-    text: 'Wer auf Fidschi grüßt, sagt Leben. Mit demselben Wort stößt man an, und als Verb heißt es leben und da sein. Neuerdings kann man damit sogar Geld sparen, denn das englische „save“ meint retten und sparen, und Fidschi hat beides übernommen.',
+    text: 'Wer auf Fidschi grüßt, sagt Leben. Mit demselben Wort stößt man an, und als Verb heißt es leben und da sein. Heute kann es sogar heißen, Geld zurückzulegen, eine Bedeutung, die dem englischen „save“ nachgebildet ist.',
     saetze: { de: 'Hallo, zum Wohl und das Leben selbst', en: 'hello, cheers, and life itself', fr: 'bonjour, santé, et la vie elle-même', es: 'hola, salud y la vida misma' },
     nachbarn: [['Aloha', 'Hawaiisch', 23.5, -162.5, 'auch ein Gruß, der mehr sagt']],
     quelle: ['Kaikki/Wiktionary: bula', 'https://kaikki.org/dictionary/Fijian/meaning/b/bu/bula.html'] },
