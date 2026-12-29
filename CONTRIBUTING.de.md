@@ -6,7 +6,7 @@ Du bist mit einer Sprache aufgewachsen, die hier fehlt oder schlecht erklärt is
 
 ## Ein Wort vorschlagen
 
-Ohne Code: Öffne ein Issue mit Wort, Sprache, Bedeutung und einer Quelle, gern auf Deutsch oder Englisch.
+Ohne Code: [Füll das Formular aus](https://github.com/Mewrilah-Momiji/claude-sparetime/issues/new/choose) mit Wort, Sprache, Bedeutung und, falls vorhanden, einer Quelle, gern auf Deutsch, Englisch, Spanisch oder Französisch.
 
 Mit Code:
 

@@ -6,7 +6,7 @@ Did you grow up with a language that is missing here, or poorly explained? Then 
 
 ## Suggesting a word
 
-Without code: open an issue with the word, its language, its meaning and a source. English, German or Spanish is fine.
+Without code: [fill in the form](https://github.com/Mewrilah-Momiji/claude-sparetime/issues/new/choose) with the word, its language, its meaning and, if you have one, a source. English, German, Spanish or French is fine.
 
 With code:
 

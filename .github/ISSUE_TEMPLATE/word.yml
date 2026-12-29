@@ -1,0 +1,45 @@
+name: Suggest a word · Wort vorschlagen
+description: A word from your language that others need a whole sentence for. · Ein Wort aus deiner Sprache, für das andere einen ganzen Satz brauchen.
+title: "Word: "
+body:
+  - type: markdown
+    attributes:
+      value: "Write in English, German, Spanish or French. Only the word, its language and its meaning are required, we can look up the rest. · Schreib auf Deutsch, Englisch, Spanisch oder Französisch. Pflicht sind nur Wort, Sprache und Bedeutung, den Rest können wir nachschlagen."
+  - type: input
+    id: word
+    attributes:
+      label: Word · Wort
+      description: In its own script, and in Latin letters if they differ. · In der eigenen Schrift, dazu in lateinischen Buchstaben.
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language and region · Sprache und Gegend
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What does it mean? · Was bedeutet es?
+      description: In your own words. When do people say it? · In eigenen Worten. Wann sagt man es?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source · Quelle
+      description: Preferably a dictionary. Lists of "untranslatable words" don't count. · Am liebsten ein Wörterbuch. Listen „unübersetzbarer Wörter“ zählen nicht.
+  - type: dropdown
+    id: speaker
+    attributes:
+      label: Do you speak the language? · Sprichst du die Sprache?
+      options:
+        - I grew up with it · Ich bin damit aufgewachsen
+        - I learned it · Ich habe sie gelernt
+        - "No · Nein"
+  - type: input
+    id: recording
+    attributes:
+      label: Recording · Aufnahme
+      description: A link to Wikimedia Commons, if there is one. We credit the speaker by name. · Ein Link zu Wikimedia Commons, falls es eine gibt. Wir nennen die Person mit Namen.

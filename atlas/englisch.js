@@ -477,7 +477,7 @@ const ENGLISCH = {
     teile: ['Arabic: state, mood'],
     text: 'The word has wandered across the Mediterranean. In Arabic it simply asks how, and as a noun it means a state or a mood. By way of Ottoman Turkish it came to Greece, and there mostly the good mood was left.',
     nachbarn: [['Turkish', 'the same word: pleasure, mood'], ['Arabic', 'where the word comes from']] },
-  maher: { wort: 'Maher', sprache: 'Marathi', sinn: 'The parental home, as seen by a married woman.',
+  maher: { sprache: 'Marathi', sinn: 'The parental home, as seen by a married woman.',
     teile: ['mother (Sanskrit)', 'house (Sanskrit)'],
     text: 'Only the wedding turns home into a māher, for before that it needs no name of its own. Literally it is the mother’s house. In neighbouring Gujarati the same place is named after the other parent: the father’s house.',
     nachbarn: [['Hindi', 'the same: of the mother'], ['Gujarati', 'the same: the father’s house']] },
