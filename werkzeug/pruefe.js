@@ -20,6 +20,7 @@ for (const [i, w] of WOERTER.entries()) {
   pruefe(w.aussprache === undefined || /^(\[.+\]|\/.+\/)$/.test(w.aussprache), 'aussprache braucht Lautschrift in [ ] oder / /');
   const saetze = Object.entries(w.saetze || {});
   pruefe(saetze.length > 0 && saetze.every(([c, s]) => ['de', 'en', 'fr', 'es'].includes(c) && text(s)), 'saetze braucht Texte für de, en, fr oder es');
+  pruefe(!saetze.some(([c]) => c === w.code?.split('-')[0]), 'saetze zeigt, wie viele Wörter andere brauchen: die eigene Sprache weglassen');
   pruefe(Array.isArray(w.nachbarn) && w.nachbarn.every(n => n.length === 5 && [n[0], n[1], n[4]].every(text) && punkt(n[2], n[3])), 'nachbarn braucht [Wort, Sprache, Breite, Länge, Beziehung]');
   pruefe(w.quelle?.length === 2 && text(w.quelle[0]) && /^https:\/\//.test(w.quelle[1]), 'quelle braucht [Name, https-Adresse]');
   for (const [name, fassung] of Object.entries(FASSUNGEN)) {

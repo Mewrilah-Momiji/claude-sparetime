@@ -135,7 +135,7 @@ const ENGLISCH = {
   firgun: { sprache: 'Hebrew', sinn: 'Being sincerely happy that someone else has succeeded.',
     teile: ['Yiddish: not to begrudge'],
     text: 'The opposite of schadenfreude. It is a pity that of all German words that one travelled the world, because “vergönnen”, not to begrudge, is related to firgun and much kinder.',
-    nachbarn: [['German', 'related']] },
+    nachbarn: [['German', 'related'], ['German', 'the opposite']] },
   inat: { sprache: 'Serbo-Croatian', sinn: 'Doing something precisely out of spite, even if it hurts you.',
     teile: ['Ottoman Turkish, from Arabic'],
     text: 'Defiance with pride. The dictionary says soberly “spite, obstinacy”. The word travelled from Arabic through Ottoman Turkish to the Balkans, and there it stayed. On principle, presumably.',
