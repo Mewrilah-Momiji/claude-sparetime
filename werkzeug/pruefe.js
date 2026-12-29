@@ -34,7 +34,7 @@ for (const [name, fassung] of Object.entries(FASSUNGEN)) for (const id of Object
 const TOENE = lies('toene.js', 'TOENE');
 for (const [id, a] of Object.entries(TOENE)) {
   if (!ids.has(id)) fehler.push(`${id}: Aufnahme ohne Eintrag in woerter.js`);
-  if (!text(a.wer) || !/^CC(0| BY(-SA)? \d\.\d)$/.test(a.lizenz?.[0]) || !/^https:\/\//.test(a.lizenz?.[1]) || !/^https:\/\//.test(a.seite)) fehler.push(`${id}: Aufnahme braucht wer, freie lizenz und seite`);
+  if (!text(a.wer) || !/^CC(0| BY(-SA)? \d\.\d( [A-Z]{2})?)$/.test(a.lizenz?.[0]) || !/^https:\/\//.test(a.lizenz?.[1]) || !/^https:\/\//.test(a.seite)) fehler.push(`${id}: Aufnahme braucht wer, freie lizenz und seite`);
   if (!/^https:\/\/upload\.wikimedia\.org\/.+\.mp3$/.test(a.ton)) fehler.push(`${id}: ton muss auf eine MP3-Fassung bei Wikimedia Commons zeigen`);
 }
 if (!fehler.length) {
