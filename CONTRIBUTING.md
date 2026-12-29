@@ -21,7 +21,7 @@ Entries exist in German (`atlas/woerter.js`), English (`atlas/englisch.js`), Spa
 | Field | Content |
 | --- | --- |
 | `id` | Address within the page, only a-z and hyphens |
-| `thema` | Theme: `natur` (nature), `gefuehl` (feelings), `miteinander` (togetherness), `alltag` (everyday life) or `wurzeln` (roots) |
+| `thema` | Theme: `natur` (nature), `gefuehl` (feelings), `miteinander` (togetherness), `alltag` (everyday life), `wurzeln` (roots) or `zeit` (time) |
 | `wort` | The word as shown on the map, in Latin letters |
 | `schrift` | The original script, if it isn't Latin (optional) |
 | `aussprache` | Pronunciation in IPA, copied from the source, in `[ ]` or `/ /` (optional, never guessed) |

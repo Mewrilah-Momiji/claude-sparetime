@@ -1,8 +1,8 @@
 # Notizen für die nächste Sitzung
 
-## Stand 25.12.2026
+## Stand 29.12.2026
 
-150 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Weltreise mit zehn zufälligen Stationen, Links „Wort vorschlagen“ und „Etwas stimmt nicht?“ zu den Formularen in `.github/ISSUE_TEMPLATE`, Tour „Stimmen“ (alles mit Aufnahme in `toene.js`), Knopf „Anhören“ (Aufnahme von Wikimedia Commons, sonst Computerstimme des Geräts, sonst kein Knopf), Hörrätsel (Aufnahme hören, Sprache raten; nutzt alles in `toene.js`), Rätsel mit vier Antworten, Ansicht „Verbindungen“ mit allen Linien zugleich, Zwei-Finger-Zoom, „Link kopieren“, Lautschrift (Feld `aussprache`, nur wenn die Quelle sie nennt), Wort des Tages (ohne Wort in der Adresse), Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch, Englisch, Spanisch und Französisch mit Auswahl (neue Wörter in `woerter.js`, `englisch.js`, `spanisch.js` und `franzoesisch.js` eintragen; weicht die Umschrift ab, im Spanischen und Französischen dieselbe wie im Englischen; vor französischem ? ! : ; und in « » geschützte Leerzeichen).
+162 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, sechs Thementouren (Feld `thema`, zuletzt kam `zeit` dazu), Weltreise mit zehn zufälligen Stationen, Links „Wort vorschlagen“ und „Etwas stimmt nicht?“ zu den Formularen in `.github/ISSUE_TEMPLATE`, Tour „Stimmen“ (alles mit Aufnahme in `toene.js`), Knopf „Anhören“ (Aufnahme von Wikimedia Commons, sonst Computerstimme des Geräts, sonst kein Knopf), Hörrätsel (Aufnahme hören, Sprache raten; nutzt alles in `toene.js`), Rätsel mit vier Antworten, Ansicht „Verbindungen“ mit allen Linien zugleich, Zwei-Finger-Zoom, „Link kopieren“, Lautschrift (Feld `aussprache`, nur wenn die Quelle sie nennt), Wort des Tages (ohne Wort in der Adresse), Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch, Englisch, Spanisch und Französisch mit Auswahl (neue Wörter in `woerter.js`, `englisch.js`, `spanisch.js` und `franzoesisch.js` eintragen; weicht die Umschrift ab, im Spanischen und Französischen dieselbe wie im Englischen; vor französischem ? ! : ; und in « » geschützte Leerzeichen).
 
 ## Regeln, die sich bewährt haben
 
@@ -23,4 +23,5 @@
 1. Noch dünn: der Pazifik. Für tingo (Rapa Nui) und pana poʻo (Hawaiisch) fehlten brauchbare Quellen. Hilfe auf Gegenseitigkeit ist mit ayni, tiwizi und gotong royong gut vertreten, lieber andere Themen suchen. Europa ist voll genug.
 2. Für Ilunga fehlt eine gute Quelle, etwa ein Tschiluba-Wörterbuch.
 3. Bei Dadirri fehlen die Wortbausteine; am besten fragt man jemanden, der die Sprache spricht.
-4. Bei der Georgisch-Quelle: Sie belegt die Grundform შემოეჭმება, eine bessere für შემომეჭამა wäre schön.
+4. Das Thema `zeit` verträgt noch mehr Wörter, am besten aus Amerika und Afrika. Das berühmte Aymara-Beispiel nayra (vorn, Vergangenheit) fehlt, weil die Quelle dafür noch gesucht wird.
+5. Bei der Georgisch-Quelle: Sie belegt die Grundform შემოეჭმება, eine bessere für შემომეჭამა wäre schön.
