@@ -477,7 +477,7 @@ const SPANISCH = {
     teile: ['árabe: estado, ánimo'],
     text: 'La palabra ha cruzado el Mediterráneo. En árabe pregunta sencillamente cómo, y como sustantivo significa el estado y el ánimo. A través del turco otomano llegó a Grecia, y allí quedó sobre todo el buen ánimo.',
     nachbarn: [['Turco', 'la misma palabra: placer, ánimo'], ['Árabe', 'de aquí viene la palabra']] },
-  maher: { wort: 'Maher', sprache: 'Maratí', sinn: 'La casa de los padres, vista por una mujer casada.',
+  maher: { sprache: 'Maratí', sinn: 'La casa de los padres, vista por una mujer casada.',
     teile: ['madre (sánscrito)', 'casa (sánscrito)'],
     text: 'Solo la boda convierte el hogar en un māher, porque antes no necesita nombre propio. Literalmente es la casa de la madre. En el vecino guyaratí, el mismo lugar lleva el nombre del otro progenitor: la casa del padre.',
     nachbarn: [['Hindi', 'lo mismo: de la madre'], ['Guyaratí', 'lo mismo: casa del padre']] },

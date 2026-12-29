@@ -1,0 +1,21 @@
+name: Report a mistake · Fehler melden
+description: Something about a word is wrong, or the text sounds odd in your language. · Etwas an einem Wort stimmt nicht, oder der Text klingt in deiner Sprache holprig.
+title: "Correction: "
+body:
+  - type: input
+    id: word
+    attributes:
+      label: Which word? · Welches Wort?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what would be right? · Was stimmt nicht, und wie wäre es richtig?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: How do you know? · Woher weißt du es?
+      description: A source, or simply that you speak the language. · Eine Quelle, oder einfach, dass du die Sprache sprichst.
