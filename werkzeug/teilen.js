@@ -1,12 +1,12 @@
-// Erzeugt für jedes Wort eine kleine Seite zum Teilen (wort/de/…, wort/en/…, wort/es/…) und ein Vorschaubild (wort/bild/…).
+// Erzeugt für jedes Wort eine kleine Seite zum Teilen (wort/de/…, wort/en/…, wort/es/…, wort/fr/…) und ein Vorschaubild (wort/bild/…).
 // Aufruf: node werkzeug/teilen.js            alle Seiten, dazu Bilder, die noch fehlen
 //         node werkzeug/teilen.js komorebi   zusätzlich das Bild dieses Wortes neu
 // Nur die Bilder brauchen Playwright mit Chromium.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const WURZEL = path.join(__dirname, '..'), ADRESSE = 'https://mewrilah-momiji.github.io/claude-sparetime/';
 const lies = (datei, name) => vm.runInNewContext(`${fs.readFileSync(path.join(WURZEL, 'atlas', datei), 'utf8')}\n${name};`);
-const WOERTER = lies('woerter.js', 'WOERTER'), FASSUNGEN = { en: lies('englisch.js', 'ENGLISCH'), es: lies('spanisch.js', 'SPANISCH') };
-const NAMEN = { de: 'Wörter-Atlas', en: 'Atlas of Words', es: 'Atlas de palabras' };
+const WOERTER = lies('woerter.js', 'WOERTER'), FASSUNGEN = { en: lies('englisch.js', 'ENGLISCH'), es: lies('spanisch.js', 'SPANISCH'), fr: lies('franzoesisch.js', 'FRANZOESISCH') };
+const NAMEN = { de: 'Wörter-Atlas', en: 'Atlas of Words', es: 'Atlas de palabras', fr: 'Atlas des mots' };
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 // Ein eigenes Bild gibt es nur, wenn das Wort anders geschrieben wird als im Deutschen, und bei gleicher Schreibung nur eines.
 function bild(w, sprache) {
