@@ -14,7 +14,7 @@ With code:
 2. Check it with `node werkzeug/pruefe.js` (you can ignore the note about share pages, they are generated after merging) and look at `atlas/index.html` in a browser.
 3. Open a pull request, ideally with one word per pull request.
 
-Entries exist in German (`atlas/woerter.js`), English (`atlas/englisch.js`) and Spanish (`atlas/spanisch.js`). If you only write one of the three, fill in the fields in that language and say so in the pull request. We will translate the rest.
+Entries exist in German (`atlas/woerter.js`), English (`atlas/englisch.js`), Spanish (`atlas/spanisch.js`) and French (`atlas/franzoesisch.js`). If you only write one of the four, fill in the fields in that language and say so in the pull request. We will translate the rest.
 
 ## Fields of an entry
 

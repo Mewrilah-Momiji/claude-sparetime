@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wörter-Atlas</title>
 <meta name="claude:search" content="Interaktive Weltkarte mit Wörtern, für die andere Sprachen einen ganzen Satz brauchen, etwa Komorebi, Feierabend oder Saudade. Man klickt ein Wort an, die Karte reist dorthin und zeigt Bausteine, Umschreibungen und verwandte Wörter. Burgunderrote Länder auf rosa Meer. Auf Deutsch und Englisch (Atlas of Words, untranslatable words).">
-<meta name="description" content="An interactive world map of words that other languages need a whole sentence for. In English and German.">
+<meta name="description" content="An interactive world map of words that other languages need a whole sentence for. In English, German, Spanish and French.">
 <meta property="og:title" content="Atlas of Words / Wörter-Atlas">
 <meta property="og:description" content="One word here, a whole sentence elsewhere. An interactive world map of untranslatable words.">
 <meta property="og:type" content="website">
@@ -99,7 +99,7 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 <body>
 <main class="buehne">
   <section class="karte" id="rahmen" aria-label="Weltkarte der Wörter">
-    <div class="kopf"><h1 id="titel">Ein Wort hier, ein ganzer Satz anderswo</h1><select id="umschalter" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></div>
+    <div class="kopf"><h1 id="titel">Ein Wort hier, ein ganzer Satz anderswo</h1><select id="umschalter" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></div>
     <div class="themen" id="themen" role="group" aria-label="Thementouren"></div>
     <div class="feld"><svg id="karte"><path class="land" id="land"/><g id="boegen"></g><g id="nachbarn"></g><g id="pins"></g></svg>
     <div class="zoom"><button id="rein" aria-label="Näher heran">+</button><button id="raus" aria-label="Weiter weg">−</button><button id="welt">Ganze Karte</button></div></div>
@@ -118,6 +118,7 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 <script src="woerter.js"></script>
 <script src="englisch.js"></script>
 <script src="spanisch.js"></script>
+<script src="franzoesisch.js"></script>
 <script src="toene.js"></script>
 <script>
 {
@@ -143,6 +144,12 @@ const TEXTE = {
     themen: { alle: 'Todas', reise: 'Vuelta al mundo', natur: 'Viento y luz', gefuehl: 'Grandes emociones', miteinander: 'En compañía', alltag: 'Vida cotidiana', wurzeln: 'Raíces' },
     netz: 'Conexiones', netzTitel: 'Todo está conectado', netzText: (n, m) => `${n} líneas unen las palabras de este mapa con sus parientes. ${m} de ellas enlazan dos palabras que están en el atlas. Toca una palabra para abrirla.`, verbunden: 'Conectadas en el mapa', brauchen: 'Cuántas palabras necesitan otros', quelle: 'Fuente', hoeren: 'Escuchar', aufnahme: 'Grabación', stumm: 'La grabación no se carga en este momento.', computer: 'Voz sintética', aussprache: 'Pronunciación:', heute: 'Palabra del día', suchen: 'Buscar por palabra, lengua o significado', gefunden: n => n === 0 ? 'Ningún resultado' : n === 1 ? '1 palabra' : `${n} palabras`, kopieren: 'Copiar enlace', kopiert: 'Copiado', wandern: 'Seguir el viaje', zurueck: 'Volver a', weiter: 'Siguiente',
     sprachen: { de: 'Alemán', en: 'Inglés', fr: 'Francés', es: 'Español' } },
+  fr: { titel: 'Un mot ici, toute une phrase ailleurs', name: 'Atlas des mots', rahmen: 'Carte du monde des mots', rein: 'Zoomer', raus: 'Dézoomer', welt: 'Toute la carte',
+    alle: 'Tous les mots de l’atlas', hinweis: '« Intraduisible » est rarement tout à fait vrai : chaque langue peut tout dire, certaines ont seulement besoin de plus de temps. Les sens et les origines ont été vérifiés dans les sources indiquées. Les paraphrases ont été écrites par Claude, et les points ne situent chaque langue qu’approximativement.', umschalter: 'Langue', raetsel: 'Devinette', hoerraetsel: 'À l’oreille', horch: 'Quelle langue entendez-vous ?', frage: 'De quel mot s’agit-il ?', tipp: 'Touchez la carte ou l’une des réponses.', richtig: 'Exact !', falsch: 'Eh non. Il fallait trouver :', stand: (r, n) => `${r} sur ${n} ${r > 1 ? 'justes' : 'juste'}`, naechste: 'Question suivante', ansehen: 'Voir le mot',
+    touren: 'Parcours thématiques', von: 'sur',
+    themen: { alle: 'Tous les mots', reise: 'Tour du monde', natur: 'Vent et lumière', gefuehl: 'Grands sentiments', miteinander: 'Ensemble', alltag: 'Vie quotidienne', wurzeln: 'Racines' },
+    netz: 'Liens', netzTitel: 'Tout est lié', netzText: (n, m) => `${n} lignes relient les mots de cette carte à leurs cousins. ${m} d’entre elles unissent deux mots présents dans l’atlas. Touchez un mot pour l’ouvrir.`, verbunden: 'Reliés sur la carte', brauchen: 'Combien de mots il faut aux autres', quelle: 'Source ', hoeren: 'Écouter', aufnahme: 'Enregistrement ', stumm: 'L’enregistrement ne se charge pas pour le moment.', computer: 'Voix de synthèse', aussprache: 'Prononciation :', heute: 'Mot du jour', suchen: 'Chercher un mot, une langue ou un sens', gefunden: n => n === 0 ? 'Aucun résultat' : n === 1 ? '1 mot' : `${n} mots`, kopieren: 'Copier le lien', kopiert: 'Copié', wandern: 'Continuer le voyage', zurueck: 'Retour à', weiter: 'Suivant ',
+    sprachen: { de: 'Allemand', en: 'Anglais', fr: 'Français', es: 'Espagnol' } },
 };
 let sprache = TEXTE[navigator.language.slice(0, 2).toLowerCase()] ? navigator.language.slice(0, 2).toLowerCase() : 'en';
 try { sprache = TEXTE[localStorage.getItem('sprache')] ? localStorage.getItem('sprache') : sprache; } catch {}
@@ -152,15 +159,15 @@ if (Object.hasOwn(TEXTE, gewuenscht ?? '')) {
   sprache = gewuenscht;
   try { history.replaceState(null, '', location.pathname + location.hash); } catch {}
 }
-const FASSUNGEN = { en: ENGLISCH, es: SPANISCH };
+const FASSUNGEN = { en: ENGLISCH, es: SPANISCH, fr: FRANZOESISCH };
 // Liefert einen Eintrag in der gewählten Sprache; ohne Übersetzung den deutschen.
 function fassung(w) {
   const e = FASSUNGEN[sprache]?.[w.id];
   if (!e) return w;
   return { ...w, ...e, teile: w.teile.map((t, i) => [t[0], e.teile[i]]), nachbarn: w.nachbarn.map((n, i) => [n[0], e.nachbarn[i][0], n[2], n[3], e.nachbarn[i][1]]) };
 }
-// Im Spanischen stehen Sprachnamen mitten im Satz klein.
-const mitten = s => sprache === 'es' ? s[0].toLowerCase() + s.slice(1) : s;
+// Im Spanischen und Französischen stehen Sprachnamen mitten im Satz klein.
+const mitten = s => sprache === 'es' || sprache === 'fr' ? s[0].toLowerCase() + s.slice(1) : s;
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
 const xy = ([breite, laenge]) => projiziere(laenge, breite);
 const punkte = WOERTER.map(w => xy(w.ort));

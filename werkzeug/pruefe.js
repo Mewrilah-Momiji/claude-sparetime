@@ -1,9 +1,9 @@
-// Prüft alle Einträge in atlas/woerter.js und ihre Fassungen in atlas/englisch.js und atlas/spanisch.js auf Vollständigkeit.
+// Prüft alle Einträge in atlas/woerter.js und ihre Fassungen in atlas/englisch.js, atlas/spanisch.js und atlas/franzoesisch.js auf Vollständigkeit.
 // Aufruf: node werkzeug/pruefe.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const lies = (datei, name) => vm.runInNewContext(`${fs.readFileSync(path.join(__dirname, '../atlas', datei), 'utf8')}\n${name};`);
 const WOERTER = lies('woerter.js', 'WOERTER');
-const FASSUNGEN = { englisch: lies('englisch.js', 'ENGLISCH'), spanisch: lies('spanisch.js', 'SPANISCH') };
+const FASSUNGEN = { englisch: lies('englisch.js', 'ENGLISCH'), spanisch: lies('spanisch.js', 'SPANISCH'), franzoesisch: lies('franzoesisch.js', 'FRANZOESISCH') };
 const fehler = [], ids = new Set();
 const text = t => typeof t === 'string' && t.trim() !== '';
 const punkt = (breite, laenge) => Math.abs(breite) <= 90 && Math.abs(laenge) <= 180;
