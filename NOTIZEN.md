@@ -2,7 +2,7 @@
 
 ## Stand 25.12.2026
 
-100 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Weltreise mit zehn zufälligen Stationen, Knopf „Anhören“ (Aufnahme von Wikimedia Commons, sonst Computerstimme des Geräts, sonst kein Knopf), Rätsel mit vier Antworten, Ansicht „Verbindungen“ mit allen Linien zugleich, Zwei-Finger-Zoom, „Link kopieren“, Lautschrift (Feld `aussprache`, nur wenn die Quelle sie nennt), Wort des Tages (ohne Wort in der Adresse), Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch, Englisch und Spanisch mit Auswahl (neue Wörter in `woerter.js`, `englisch.js` und `spanisch.js` eintragen; weicht die Umschrift ab, im Spanischen dieselbe wie im Englischen).
+108 Wörter: Karte mit Ziehen, Zoom, Pfeiltasten und Adressen je Wort (`#feierabend`), Verbindungslinien zu verwandten Wörtern, Umschreibungen in bis zu vier Sprachen, Hell und Dunkel, Handyansicht, fünf Thementouren (Feld `thema`), Weltreise mit zehn zufälligen Stationen, Knopf „Anhören“ (Aufnahme von Wikimedia Commons, sonst Computerstimme des Geräts, sonst kein Knopf), Rätsel mit vier Antworten, Ansicht „Verbindungen“ mit allen Linien zugleich, Zwei-Finger-Zoom, „Link kopieren“, Lautschrift (Feld `aussprache`, nur wenn die Quelle sie nennt), Wort des Tages (ohne Wort in der Adresse), Suche über der Liste (ohne Akzente, beide Sprachen), Vorschaubild für geteilte Links, Deutsch, Englisch und Spanisch mit Auswahl (neue Wörter in `woerter.js`, `englisch.js` und `spanisch.js` eintragen; weicht die Umschrift ab, im Spanischen dieselbe wie im Englischen).
 
 ## Regeln, die sich bewährt haben
 
@@ -11,6 +11,7 @@
 - Quellen lesen klappte über `https://kaikki.org/dictionary/<Language>/meaning/<1>/<2>/<wort>.html` (Wiktionary-Daten). Wiktionary selbst war oft nicht erreichbar.
 - Am 25.12.2026 wurden alle 50 Einträge noch einmal gegen ihre Quellen gelesen. `node werkzeug/links.js` findet tote Links (429 heißt nur: zu viele Anfragen).
 - Nach neuen oder geänderten Wörtern `node werkzeug/vorschau.js` und `node werkzeug/teilen.js` laufen lassen (Letzteres malt nur fehlende Bilder; ein geändertes Wort mit seiner id angeben).
+- Bei einer neuen Schrift das Vorschaubild ansehen: Fehlt auf dem Rechner die passende Schriftart, malt `teilen.js` grobe Pixelzeichen (Birmanisch brauchte das Paket `fonts-sil-padauk`).
 - Umschreibungen sind von Claude formuliert, nicht zitiert. Zweifelhafte Wörter bekommen `zweifel: true` und eine ehrliche Erklärung.
 - GitHub Pages liefert den Branch `main` ab dem Hauptordner aus; `index.html` dort leitet nach `atlas/` weiter. Jeder Merge ist damit sofort öffentlich.
 - Bedienung ohne Maus: Auf der Karte ist nur der aktive Punkt mit Tab erreichbar, Pfeiltasten wechseln das Wort. Nach jedem Neuzeichnen des Blatts muss der Fokus auf der Überschrift landen, sonst geht er verloren.
